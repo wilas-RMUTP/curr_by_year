@@ -20,6 +20,7 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .overflow-x-auto { -webkit-overflow-scrolling: touch; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
@@ -46,15 +47,16 @@
         </div>
 
         <!-- Academic Year Selector & Quick Year Badge (Mobile) -->
-        <div class="md:hidden flex items-center gap-1.5">
-          <select id="select-year-mobile" onchange="changeAcademicYear(this.value)" class="bg-slate-800 text-amber-300 text-xs font-bold rounded-lg px-2 py-1 border border-slate-700 focus:outline-none">
+        <div class="md:hidden flex items-center gap-1 flex-shrink-0">
+          <select id="select-year-mobile" onchange="changeAcademicYear(this.value)" class="bg-slate-800 text-amber-300 text-xs font-bold rounded-lg px-2 py-1.5 border border-amber-300/30 focus:outline-none">
             <!-- Rendered by JS -->
           </select>
+          <button type="button" onclick="openAddYearModal()" title="เพิ่มปีการศึกษาใหม่" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-2 py-1 rounded-lg text-xs transition">+</button>
         </div>
       </div>
 
-      <!-- Header Action Controls -->
-      <div class="flex items-center space-x-2.5 w-full md:w-auto justify-end flex-wrap">
+      <!-- Header Action Controls (Desktop) -->
+      <div class="hidden md:flex items-center gap-2 w-auto justify-end flex-wrap">
         
         <!-- Academic Year Selector (Desktop) -->
         <div class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-lg border border-white/15 shadow-inner">
@@ -70,24 +72,24 @@
         </div>
 
         <!-- Live Admin Status / Login Toggle -->
-        <div id="admin-mode-container" class="hidden md:flex items-center"></div>
+        <div id="admin-mode-container" class="flex items-center"></div>
 
         <!-- Export to Excel Button (All Sheets) -->
         <button type="button" onclick="exportAllToExcel()" title="ดาวน์โหลดฐานข้อมูลทุกหมวดเป็นไฟล์ Excel (.xlsx)" class="bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/40 text-white px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 text-xs transition shadow-sm font-medium">
           <span>📥</span>
-          <span class="hidden sm:inline text-[11px]">ดาวน์โหลด Excel</span>
+          <span class="hidden lg:inline text-[11px]">ดาวน์โหลด Excel</span>
         </button>
 
         <!-- Refresh Data Button -->
         <button type="button" onclick="refreshCurrentData()" title="รีเฟรชข้อมูลจาก Supabase Cloud" class="bg-white/10 hover:bg-white/20 border border-white/15 text-white px-2.5 py-1.5 rounded-lg flex items-center gap-1 text-xs transition">
           <span id="refresh-spinner" class="inline-block">🔄</span>
-          <span class="hidden sm:inline text-[11px]">รีเฟรช</span>
+          <span class="hidden lg:inline text-[11px]">รีเฟรช</span>
         </button>
 
         <!-- Database Cloud Status -->
         <div class="bg-white/10 border border-white/15 text-white px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 text-xs">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span class="text-[11px] font-medium hidden sm:inline">Supabase Live</span>
+          <span class="text-[11px] font-medium hidden xl:inline">Live</span>
         </div>
       </div>
     </div>
@@ -114,12 +116,16 @@
     </div>
   </header>
 
-  <!-- Mobile Admin Mode Bar -->
-  <div class="md:hidden bg-slate-800 px-4 py-2 border-b border-slate-700 flex justify-between items-center text-xs">
-    <div id="admin-mode-container-mobile"></div>
-    <div class="flex items-center gap-1.5 text-slate-300">
-      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-      <span class="text-[11px]">PostgreSQL Cloud</span>
+  <!-- Mobile Action & Admin Mode Bar -->
+  <div class="md:hidden bg-slate-800/95 px-3 py-2 border-b border-slate-700 flex justify-between items-center gap-2 text-xs">
+    <div id="admin-mode-container-mobile" class="flex-shrink-0"></div>
+    <div class="flex items-center gap-1.5">
+      <button type="button" onclick="exportAllToExcel()" title="ดาวน์โหลด Excel" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg flex items-center gap-1 text-[11px] font-medium shadow-xs">
+        <span>📥</span> <span>Excel</span>
+      </button>
+      <button type="button" onclick="refreshCurrentData()" title="รีเฟรชข้อมูล" class="bg-white/10 hover:bg-white/20 text-white px-2 py-1 rounded-lg text-[11px]">
+        🔄
+      </button>
     </div>
   </div>
 
@@ -300,7 +306,7 @@
                 <th class="py-2.5 px-2.5 sm:px-3.5 min-w-[170px]">หลักสูตร</th>
                 <th class="py-2.5 px-2.5 sm:px-3.5 min-w-[180px]">สาขาวิชา</th>
                 <th class="py-2.5 px-2 text-center whitespace-nowrap w-[140px]">ปี (ประเภท & พ.ศ.)</th>
-                <th class="py-2.5 px-2 text-center whitespace-nowrap w-[95px]">เล่มหลักสูตร</th>
+                <th class="py-2.5 px-2 text-center whitespace-nowrap min-w-[115px]">เล่มหลักสูตร / สมอ.08</th>
                 <th class="py-2.5 px-2 text-center whitespace-nowrap w-[75px]">IQA</th>
                 <th class="py-2.5 px-2 text-center whitespace-nowrap w-[95px]">เกณฑ์</th>
                 <th class="py-2.5 px-2.5 sm:px-3 text-center min-w-[130px]">ISCED</th>
@@ -550,9 +556,32 @@
     </div>
   </div>
 
+  <!-- MODAL: VIEW สมอ.08 LIST (สำหรับผู้ใช้ทั่วไปและเจ้าหน้าที่) -->
+  <div id="modal-smo08-view" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto" onclick="if(event.target===this) closeModalSmo08View()">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-4 sm:p-5 space-y-4 border border-slate-200 my-auto max-h-[88vh] overflow-y-auto">
+      <div class="flex justify-between items-start gap-3 border-b pb-3">
+        <div>
+          <h3 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-1.5">
+            <span>📑</span> รายการเอกสาร สมอ.08
+          </h3>
+          <p id="smo08-view-subtitle" class="text-xs text-slate-500 mt-0.5 leading-snug"></p>
+        </div>
+        <button type="button" onclick="closeModalSmo08View()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none font-bold px-1">&times;</button>
+      </div>
+
+      <div id="smo08-view-body" class="space-y-2.5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="flex justify-end pt-2 border-t">
+        <button type="button" onclick="closeModalSmo08View()" class="px-4 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-semibold text-slate-700 transition">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: PROGRAM 2026 (อุดมศึกษา) -->
   <div id="modal-p2026" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 border border-slate-200 my-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 border border-slate-200 my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-2.5">
         <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">🎓 <span id="p2026-form-title">เพิ่มหลักสูตรอุดมศึกษา</span></h3>
         <button type="button" onclick="closeModalP2026()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
@@ -625,6 +654,22 @@
             <input type="url" id="p2026-pdf" placeholder="https://drive.google.com/file/d/... หรือ OneDrive Link" class="w-full border border-slate-200 rounded-lg p-2 pl-8 text-xs">
           </div>
         </div>
+
+        <!-- Dynamic สมอ.08 Links Manager -->
+        <div class="bg-indigo-50/50 p-3 rounded-xl border border-indigo-100 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label class="font-bold text-indigo-900 text-xs flex items-center gap-1.5">
+              <span>📑</span> เอกสารปรับปรุงแก้ไขหลักสูตร (สมอ.08)
+            </label>
+            <button type="button" onclick="addSmo08Row()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-xs transition flex items-center gap-1">
+              <span>+</span> เพิ่ม สมอ.08
+            </button>
+          </div>
+          <div id="p2026-smo08-list" class="space-y-2">
+            <!-- Dynamic rows rendered by JS -->
+          </div>
+          <p id="p2026-smo08-empty" class="text-[11px] text-slate-400 text-center py-1">ยังไม่มีเอกสาร สมอ.08 (กด "+ เพิ่ม สมอ.08" เพื่อเพิ่มลิงก์ได้ไม่จำกัด)</p>
+        </div>
         <div><label class="block font-semibold mb-1">หมายเหตุ</label><input type="text" id="p2026-note" placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)..." class="w-full border border-slate-200 rounded-lg p-2"></div>
 
         <div class="flex justify-end gap-2 pt-3 border-t">
@@ -637,7 +682,7 @@
 
   <!-- MODAL: PROGRAM V2026 (ปวช.) -->
   <div id="modal-pV2026" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 border border-slate-200 my-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 border border-slate-200 my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-2.5">
         <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">🛠️ <span id="pV2026-form-title">เพิ่มหลักสูตร ปวช.</span></h3>
         <button type="button" onclick="closeModalPV2026()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
@@ -787,7 +832,7 @@
 
   <!-- MODAL: CISA (ข้อมูล CISA) -->
   <div id="modal-cisa" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 border border-slate-200 my-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 border border-slate-200 my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-2.5">
         <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">🏛️ <span id="cisa-form-title">เพิ่มข้อมูล CISA</span></h3>
         <button type="button" onclick="closeModalCisa()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
@@ -1101,6 +1146,7 @@
             major_name: item.major_name,
             curriculum_year: item.curriculum_year,
             pdf_url: item.pdf_url || null,
+            smo08_links: parseSmo08Links(item.smo08_links),
             iqa_standard: item.iqa_standard,
             curriculum_standard: item.curriculum_standard,
             isced_group: item.isced_group,
@@ -1465,11 +1511,7 @@
             <td class="py-2.5 px-2.5 sm:px-3.5 font-medium text-slate-900">${escapeHtml(item.major_name)}</td>
             <td class="py-2.5 px-2 text-center text-slate-600 whitespace-nowrap">${escapeHtml(item.curriculum_year || "-")}</td>
             <td class="py-2.5 px-2 text-center whitespace-nowrap">
-              ${item.pdf_url ? `
-                <a href="${escapeHtml(item.pdf_url)}" target="_blank" rel="noopener noreferrer" title="เปิดดูเล่มหลักสูตร (PDF)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition shadow-xs">
-                  <span>📄</span> <span>ดูเล่ม PDF</span>
-                </a>
-              ` : `<span class="text-slate-300 text-xs">-</span>`}
+              ${renderDocsCell(item)}
             </td>
             <td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 rounded text-[11px] font-mono">${escapeHtml(item.iqa_standard || "-")}</span></td>
             <td class="py-2.5 px-2 text-center whitespace-nowrap text-[11px] text-slate-600">${escapeHtml(item.curriculum_standard || "-")}</td>
@@ -1511,6 +1553,7 @@
           document.getElementById("p2026-isced").value = it.isced_group || "ยังไม่ระบุ";
           document.getElementById("p2026-note").value = it.note || "";
           document.getElementById("p2026-pdf").value = it.pdf_url || "";
+          renderSmo08EditorList(parseSmo08Links(it.smo08_links));
         }
       } else {
         title.textContent = `เพิ่มหลักสูตรอุดมศึกษา (${currentYear})`;
@@ -1518,6 +1561,7 @@
         document.getElementById("p2026-year").value = `หลักสูตรปรับปรุง พ.ศ. ${currentYear}`;
         document.getElementById("p2026-isced").value = "ยังไม่ระบุ";
         document.getElementById("p2026-pdf").value = "";
+        renderSmo08EditorList([]);
       }
 
       document.getElementById("modal-p2026").classList.remove("hidden");
@@ -1538,6 +1582,7 @@
         program_name: document.getElementById("p2026-name").value.trim(),
         major_name: document.getElementById("p2026-major").value.trim(),
         pdf_url: document.getElementById("p2026-pdf").value.trim(),
+        smo08_links: collectSmo08FromForm(),
         iqa_standard: document.getElementById("p2026-iqa").value.trim(),
         curriculum_standard: document.getElementById("p2026-std").value.trim(),
         isced_group: document.getElementById("p2026-isced").value.trim(),
@@ -2064,6 +2109,7 @@
         "สาขาวิชา": item.major_name || "",
         "ปี": item.curriculum_year || "",
         "เล่มหลักสูตร (PDF)": item.pdf_url || "",
+        "สมอ.08 (ลิงก์)": formatSmo08ForExcel(item.smo08_links),
         "มาตรฐาน IQA": item.iqa_standard || "",
         "เกณฑ์มาตรฐานหลักสูตร": item.curriculum_standard || "",
         "กลุ่ม ISCED": item.isced_group || ""
@@ -2143,6 +2189,7 @@
         "สาขาวิชา": item.major_name || "",
         "ปี": item.curriculum_year || "",
         "เล่มหลักสูตร (PDF)": item.pdf_url || "",
+        "สมอ.08 (ลิงก์)": formatSmo08ForExcel(item.smo08_links),
         "มาตรฐาน IQA": item.iqa_standard || "",
         "เกณฑ์มาตรฐานหลักสูตร": item.curriculum_standard || "",
         "กลุ่ม ISCED": item.isced_group || ""
@@ -2235,6 +2282,134 @@
         } catch (e) { console.warn(e); }
       }
       exportRowsToCSV(rowsC, filename);
+    }
+
+    // ==========================================
+    // สมอ.08 (CURRICULUM REVISION DOCS) HELPERS
+    // ==========================================
+    function parseSmo08Links(raw) {
+      if (!raw) return [];
+      if (Array.isArray(raw)) return raw.filter(x => x && (x.url || x.title));
+      if (typeof raw === "string") {
+        try {
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed.filter(x => x && (x.url || x.title)) : [];
+        } catch { return []; }
+      }
+      return [];
+    }
+
+    function formatSmo08ForExcel(raw) {
+      const list = parseSmo08Links(raw);
+      if (list.length === 0) return "";
+      return list.map((doc, idx) => {
+        const t = doc.title ? doc.title : `ฉบับที่ ${idx + 1}`;
+        return `${idx + 1}. ${t}: ${doc.url || ""}`;
+      }).join(" | ");
+    }
+
+    function renderDocsCell(item) {
+      const hasPdf = Boolean(item.pdf_url && String(item.pdf_url).trim());
+      const smoList = parseSmo08Links(item.smo08_links);
+      if (!hasPdf && smoList.length === 0) {
+        return `<span class="text-slate-300 text-xs">-</span>`;
+      }
+      let parts = [];
+      if (hasPdf) {
+        parts.push(`
+          <a href="${escapeHtml(item.pdf_url)}" target="_blank" rel="noopener noreferrer" title="เปิดดูเล่มหลักสูตร (PDF)" class="inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition shadow-xs">
+            <span>📄</span> <span>ดูเล่ม PDF</span>
+          </a>
+        `);
+      }
+      if (smoList.length > 0) {
+        parts.push(`
+          <button type="button" onclick="openModalSmo08View(${item.id})" title="คลิกเพื่อดูรายการเอกสาร สมอ.08 ทั้งหมด" class="inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition shadow-xs">
+            <span>📑</span> <span>สมอ.08 (${smoList.length})</span>
+          </button>
+        `);
+      }
+      return `<div class="flex flex-col items-center justify-center gap-1">${parts.join("")}</div>`;
+    }
+
+    function openModalSmo08View(programId) {
+      const item = dataP2026.find(x => x.id === programId);
+      if (!item) return;
+      const smoList = parseSmo08Links(item.smo08_links);
+
+      const subtitle = `${item.program_name || ""} สาขาวิชา${item.major_name || ""} (${item.program_code || "-"})`;
+      document.getElementById("smo08-view-subtitle").textContent = subtitle;
+
+      const body = document.getElementById("smo08-view-body");
+      if (smoList.length === 0) {
+        body.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">ยังไม่มีเอกสาร สมอ.08 สำหรับหลักสูตรนี้</p>`;
+      } else {
+        body.innerHTML = smoList.map((doc, idx) => `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-200 transition">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center">${idx + 1}</span>
+              <div class="min-w-0">
+                <div class="font-semibold text-slate-800 text-xs sm:text-sm break-words">${escapeHtml(doc.title || `สมอ.08 ฉบับที่ ${idx + 1}`)}</div>
+                <div class="text-[11px] text-slate-400 truncate max-w-[260px] sm:max-w-[300px]">${escapeHtml(doc.url || "")}</div>
+              </div>
+            </div>
+            ${doc.url ? `
+              <a href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer" class="flex-shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition">
+                <span>📄</span> <span>เปิดไฟล์ PDF</span>
+              </a>
+            ` : `<span class="text-xs text-slate-400">ไม่มีลิงก์</span>`}
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("modal-smo08-view").classList.remove("hidden");
+    }
+
+    function closeModalSmo08View() {
+      document.getElementById("modal-smo08-view").classList.add("hidden");
+    }
+
+    function renderSmo08EditorList(list) {
+      const container = document.getElementById("p2026-smo08-list");
+      container.innerHTML = "";
+      (list || []).forEach(doc => addSmo08Row(doc.title || "", doc.url || ""));
+      updateSmo08EmptyState();
+    }
+
+    function addSmo08Row(title = "", url = "") {
+      const container = document.getElementById("p2026-smo08-list");
+      const row = document.createElement("div");
+      row.className = "smo08-row flex flex-col sm:flex-row gap-1.5 items-stretch sm:items-center bg-white p-2 rounded-lg border border-indigo-100 shadow-2xs";
+      row.innerHTML = `
+        <input type="text" class="smo08-title flex-1 border border-slate-200 rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-indigo-400" placeholder="เช่น ครั้งที่ 1/2569 (เปลี่ยนอาจารย์)" value="${escapeHtml(title)}">
+        <input type="url" class="smo08-url flex-1 border border-slate-200 rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-indigo-400" placeholder="https://drive.google.com/... หรือ OneDrive" value="${escapeHtml(url)}">
+        <button type="button" onclick="this.closest('.smo08-row').remove(); updateSmo08EmptyState();" title="ลบรายการนี้" class="self-end sm:self-center text-rose-500 hover:bg-rose-50 px-2 py-1 rounded-md text-xs font-semibold transition">🗑️</button>
+      `;
+      container.appendChild(row);
+      updateSmo08EmptyState();
+    }
+
+    function updateSmo08EmptyState() {
+      const container = document.getElementById("p2026-smo08-list");
+      const emptyMsg = document.getElementById("p2026-smo08-empty");
+      if (!container || !emptyMsg) return;
+      emptyMsg.classList.toggle("hidden", container.querySelectorAll(".smo08-row").length > 0);
+    }
+
+    function collectSmo08FromForm() {
+      const rows = document.querySelectorAll("#p2026-smo08-list .smo08-row");
+      const result = [];
+      rows.forEach((row, idx) => {
+        const title = (row.querySelector(".smo08-title")?.value || "").trim();
+        const url = (row.querySelector(".smo08-url")?.value || "").trim();
+        if (url || title) {
+          result.push({
+            title: title || `สมอ.08 ฉบับที่ ${idx + 1}`,
+            url: url
+          });
+        }
+      });
+      return result;
     }
   </script>
 </body>
