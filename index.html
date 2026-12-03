@@ -400,21 +400,41 @@
         </div>
       </div>
 
+      <!-- Legend Bar: Plan vs Actual Comparison Guide -->
+      <div class="bg-white px-3.5 py-2 rounded-xl border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-semibold text-slate-600">คำอธิบายการเปรียบเทียบ:</span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-medium">
+            <span class="w-2 h-2 rounded-full bg-slate-400"></span> แถวบน (สีเทา) = เดือนตามแผนที่กำหนดไว้
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> แถวล่าง (สีเขียว) = เดือนที่เสนอเข้าที่ประชุมจริง
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 font-medium">
+            ⏳ กำลังดำเนินการ
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 font-medium">
+            ⚠️ ล่าช้ากว่าแผน
+          </span>
+        </div>
+        <span class="md:hidden text-[10px] text-slate-400">👆 ปัดซ้าย-ขวาเพื่อดูทุกขั้นตอน</span>
+      </div>
+
       <!-- Full Responsive Table Container -->
       <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden w-full">
         <div class="overflow-x-auto w-full">
-          <table class="w-full text-left text-xs text-slate-700 table-auto sm:table-fixed lg:table-auto">
+          <table class="w-full text-left text-xs text-slate-700 table-auto">
             <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
               <tr>
                 <th class="py-2.5 px-2.5 sm:px-3.5 min-w-[140px]">คณะ</th>
                 <th class="py-2.5 px-2 text-center whitespace-nowrap w-[80px]">ระดับ</th>
-                <th class="py-2.5 px-2.5 sm:px-3.5 min-w-[160px]">หลักสูตร</th>
-                <th class="py-2.5 px-2.5 sm:px-3.5 min-w-[170px]">สาขาวิชา</th>
-                <th class="py-2.5 px-2 text-center whitespace-nowrap w-[70px]">ปี</th>
-                <th class="py-2.5 px-2 text-center min-w-[125px]">วิพากษ์</th>
-                <th class="py-2.5 px-2 text-center min-w-[125px]">ขับเคลื่อน</th>
-                <th class="py-2.5 px-2 text-center min-w-[125px]">สภาวิชาการ</th>
-                <th class="py-2.5 px-2 text-center min-w-[125px]">สภา ม.</th>
+                <th class="py-2.5 px-2.5 sm:px-3.5 min-w-[155px]">หลักสูตร</th>
+                <th class="py-2.5 px-2.5 sm:px-3.5 min-w-[165px]">สาขาวิชา</th>
+                <th class="py-2.5 px-2 text-center whitespace-nowrap min-w-[115px]">ปี</th>
+                <th class="py-2.5 px-2 text-center min-w-[145px]">วิพากษ์<div class="text-[10px] font-normal text-slate-400">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-2 text-center min-w-[145px]">ขับเคลื่อน<div class="text-[10px] font-normal text-slate-400">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-2 text-center min-w-[145px]">สภาวิชาการ<div class="text-[10px] font-normal text-slate-400">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-2 text-center min-w-[145px]">สภา ม.<div class="text-[10px] font-normal text-slate-400">(แผน / จริง)</div></th>
                 <th class="py-2.5 px-2 text-center whitespace-nowrap col-manage w-[70px]">จัดการ</th>
               </tr>
             </thead>
@@ -717,7 +737,7 @@
 
   <!-- MODAL: PLAN (แผนการพัฒนาหลักสูตร) -->
   <div id="modal-plan" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-4 sm:p-5 space-y-3.5 border border-slate-200 my-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-4 sm:p-5 space-y-3.5 border border-slate-200 my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-2.5">
         <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">🗓️ <span id="plan-form-title">เพิ่มแผนการพัฒนาหลักสูตร</span></h3>
         <button type="button" onclick="closeModalPlan()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
@@ -753,68 +773,87 @@
           </datalist>
         </div>
 
-        <!-- 4 Steps Management Section -->
+        <!-- 4 Steps Management Section (Plan vs Actual) -->
         <div class="p-3 bg-slate-50/80 rounded-xl border border-slate-200/80 space-y-2.5">
-          <h4 class="font-bold text-slate-800 text-xs flex items-center gap-1.5">
-            <span>📌</span> ความคืบหน้า 4 ขั้นตอนการพัฒนาหลักสูตร
-          </h4>
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <h4 class="font-bold text-slate-800 text-xs flex items-center gap-1.5">
+              <span>📌</span> เปรียบเทียบแผน vs เสนอเข้าที่ประชุมจริง (4 ขั้นตอน)
+            </h4>
+            <span class="text-[10px] text-slate-500">กรอกเดือนแผนไว้ด้านบน และกรอกเดือนที่เข้าจริงด้านล่าง</span>
+          </div>
           
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             
-            <!-- Step 1: วิพากษ์หลักสูตร -->
-            <div class="p-2 bg-white rounded-lg border border-slate-200 space-y-1">
-              <label class="block font-bold text-slate-700 text-xs">1. ขั้นตอนวิพากษ์หลักสูตร</label>
-              <div class="space-y-1">
-                <select id="plan-step1-status" class="w-full border border-slate-200 rounded-lg p-1.5 text-xs bg-white">
-                  <option value="แผนที่ตั้งไว้">📅 แผนที่ตั้งไว้</option>
-                  <option value="ผ่านแล้ว">✅ ผ่านแล้ว</option>
-                  <option value="กำลังดำเนินการ">⏳ กำลังดำเนินการ</option>
-                  <option value="เกินระยะเวลาตามแผน">⚠️ เกินระยะเวลาตามแผน</option>
-                </select>
-                <input type="text" id="plan-step1-date" placeholder="เช่น ก.ย. 2570" class="w-full border border-slate-200 rounded-lg p-1.5 text-xs">
+            <!-- Step 1: วิพากษ์ -->
+            <div class="p-2.5 bg-white rounded-lg border border-slate-200 space-y-1.5">
+              <label class="block font-bold text-slate-800 text-xs">1. วิพากษ์</label>
+              <div>
+                <span class="block text-[10px] font-semibold text-slate-500 mb-0.5">📅 แผนที่กำหนดไว้ (สีเทา)</span>
+                <input type="text" id="plan-step1-plan" placeholder="เช่น ก.ย. 2570" class="w-full border border-slate-200 bg-slate-50/80 rounded-lg p-1.5 text-xs">
               </div>
+              <div>
+                <span class="block text-[10px] font-semibold text-emerald-700 mb-0.5">✅ เสนอเข้าที่ประชุมจริง (สีเขียว)</span>
+                <input type="text" id="plan-step1-actual" placeholder="เช่น ต.ค. 2570 (เว้นว่างถ้ายังไม่เข้า)" class="w-full border border-emerald-200 bg-emerald-50/40 rounded-lg p-1.5 text-xs">
+              </div>
+              <select id="plan-step1-status" class="w-full border border-slate-200 rounded-lg p-1 text-[11px] bg-white text-slate-600">
+                <option value="ปกติ">สถานะ: ปกติ (แสดงตามแผน/จริง)</option>
+                <option value="กำลังดำเนินการ">⏳ กำลังดำเนินการ</option>
+                <option value="เกินระยะเวลาตามแผน">⚠️ ล่าช้ากว่าแผน</option>
+              </select>
             </div>
 
-            <!-- Step 2: คกก.ขับเคลื่อนฯ -->
-            <div class="p-2 bg-white rounded-lg border border-slate-200 space-y-1">
-              <label class="block font-bold text-slate-700 text-xs">2. ขั้นตอนขับเคลื่อนฯ</label>
-              <div class="space-y-1">
-                <select id="plan-step2-status" class="w-full border border-slate-200 rounded-lg p-1.5 text-xs bg-white">
-                  <option value="แผนที่ตั้งไว้">📅 แผนที่ตั้งไว้</option>
-                  <option value="ผ่านแล้ว">✅ ผ่านแล้ว</option>
-                  <option value="กำลังดำเนินการ">⏳ กำลังดำเนินการ</option>
-                  <option value="เกินระยะเวลาตามแผน">⚠️ เกินระยะเวลาตามแผน</option>
-                </select>
-                <input type="text" id="plan-step2-date" placeholder="เช่น ต.ค. 2570" class="w-full border border-slate-200 rounded-lg p-1.5 text-xs">
+            <!-- Step 2: ขับเคลื่อน -->
+            <div class="p-2.5 bg-white rounded-lg border border-slate-200 space-y-1.5">
+              <label class="block font-bold text-slate-800 text-xs">2. ขับเคลื่อน</label>
+              <div>
+                <span class="block text-[10px] font-semibold text-slate-500 mb-0.5">📅 แผนที่กำหนดไว้ (สีเทา)</span>
+                <input type="text" id="plan-step2-plan" placeholder="เช่น ต.ค. 2570" class="w-full border border-slate-200 bg-slate-50/80 rounded-lg p-1.5 text-xs">
               </div>
+              <div>
+                <span class="block text-[10px] font-semibold text-emerald-700 mb-0.5">✅ เสนอเข้าที่ประชุมจริง (สีเขียว)</span>
+                <input type="text" id="plan-step2-actual" placeholder="เช่น พ.ย. 2570 (เว้นว่างถ้ายังไม่เข้า)" class="w-full border border-emerald-200 bg-emerald-50/40 rounded-lg p-1.5 text-xs">
+              </div>
+              <select id="plan-step2-status" class="w-full border border-slate-200 rounded-lg p-1 text-[11px] bg-white text-slate-600">
+                <option value="ปกติ">สถานะ: ปกติ (แสดงตามแผน/จริง)</option>
+                <option value="กำลังดำเนินการ">⏳ กำลังดำเนินการ</option>
+                <option value="เกินระยะเวลาตามแผน">⚠️ ล่าช้ากว่าแผน</option>
+              </select>
             </div>
 
             <!-- Step 3: สภาวิชาการ -->
-            <div class="p-2 bg-white rounded-lg border border-slate-200 space-y-1">
-              <label class="block font-bold text-slate-700 text-xs">3. ขั้นตอนสภาวิชาการ</label>
-              <div class="space-y-1">
-                <select id="plan-step3-status" class="w-full border border-slate-200 rounded-lg p-1.5 text-xs bg-white">
-                  <option value="แผนที่ตั้งไว้">📅 แผนที่ตั้งไว้</option>
-                  <option value="ผ่านแล้ว">✅ ผ่านแล้ว</option>
-                  <option value="กำลังดำเนินการ">⏳ กำลังดำเนินการ</option>
-                  <option value="เกินระยะเวลาตามแผน">⚠️ เกินระยะเวลาตามแผน</option>
-                </select>
-                <input type="text" id="plan-step3-date" placeholder="เช่น พ.ย. 2570" class="w-full border border-slate-200 rounded-lg p-1.5 text-xs">
+            <div class="p-2.5 bg-white rounded-lg border border-slate-200 space-y-1.5">
+              <label class="block font-bold text-slate-800 text-xs">3. สภาวิชาการ</label>
+              <div>
+                <span class="block text-[10px] font-semibold text-slate-500 mb-0.5">📅 แผนที่กำหนดไว้ (สีเทา)</span>
+                <input type="text" id="plan-step3-plan" placeholder="เช่น พ.ย. 2570" class="w-full border border-slate-200 bg-slate-50/80 rounded-lg p-1.5 text-xs">
               </div>
+              <div>
+                <span class="block text-[10px] font-semibold text-emerald-700 mb-0.5">✅ เสนอเข้าที่ประชุมจริง (สีเขียว)</span>
+                <input type="text" id="plan-step3-actual" placeholder="เช่น ธ.ค. 2570 (เว้นว่างถ้ายังไม่เข้า)" class="w-full border border-emerald-200 bg-emerald-50/40 rounded-lg p-1.5 text-xs">
+              </div>
+              <select id="plan-step3-status" class="w-full border border-slate-200 rounded-lg p-1 text-[11px] bg-white text-slate-600">
+                <option value="ปกติ">สถานะ: ปกติ (แสดงตามแผน/จริง)</option>
+                <option value="กำลังดำเนินการ">⏳ กำลังดำเนินการ</option>
+                <option value="เกินระยะเวลาตามแผน">⚠️ ล่าช้ากว่าแผน</option>
+              </select>
             </div>
 
-            <!-- Step 4: สภามหาวิทยาลัย -->
-            <div class="p-2 bg-white rounded-lg border border-slate-200 space-y-1">
-              <label class="block font-bold text-slate-700 text-xs">4. ขั้นตอนสภามหาวิทยาลัย</label>
-              <div class="space-y-1">
-                <select id="plan-step4-status" class="w-full border border-slate-200 rounded-lg p-1.5 text-xs bg-white">
-                  <option value="แผนที่ตั้งไว้">📅 แผนที่ตั้งไว้</option>
-                  <option value="ผ่านแล้ว">✅ ผ่านแล้ว</option>
-                  <option value="กำลังดำเนินการ">⏳ กำลังดำเนินการ</option>
-                  <option value="เกินระยะเวลาตามแผน">⚠️ เกินระยะเวลาตามแผน</option>
-                </select>
-                <input type="text" id="plan-step4-date" placeholder="เช่น ธ.ค. 2570" class="w-full border border-slate-200 rounded-lg p-1.5 text-xs">
+            <!-- Step 4: สภา ม. -->
+            <div class="p-2.5 bg-white rounded-lg border border-slate-200 space-y-1.5">
+              <label class="block font-bold text-slate-800 text-xs">4. สภา ม.</label>
+              <div>
+                <span class="block text-[10px] font-semibold text-slate-500 mb-0.5">📅 แผนที่กำหนดไว้ (สีเทา)</span>
+                <input type="text" id="plan-step4-plan" placeholder="เช่น ธ.ค. 2570" class="w-full border border-slate-200 bg-slate-50/80 rounded-lg p-1.5 text-xs">
               </div>
+              <div>
+                <span class="block text-[10px] font-semibold text-emerald-700 mb-0.5">✅ เสนอเข้าที่ประชุมจริง (สีเขียว)</span>
+                <input type="text" id="plan-step4-actual" placeholder="เช่น ม.ค. 2571 (เว้นว่างถ้ายังไม่เข้า)" class="w-full border border-emerald-200 bg-emerald-50/40 rounded-lg p-1.5 text-xs">
+              </div>
+              <select id="plan-step4-status" class="w-full border border-slate-200 rounded-lg p-1 text-[11px] bg-white text-slate-600">
+                <option value="ปกติ">สถานะ: ปกติ (แสดงตามแผน/จริง)</option>
+                <option value="กำลังดำเนินการ">⏳ กำลังดำเนินการ</option>
+                <option value="เกินระยะเวลาตามแผน">⚠️ ล่าช้ากว่าแผน</option>
+              </select>
             </div>
 
           </div>
@@ -1766,23 +1805,95 @@
       updateManageColumnsVisibility();
     }
 
-    function renderStepBadge(val) {
-      if (!val || val === "-") return `<span class="text-slate-300">-</span>`;
-      let badgeClass = "bg-slate-100 text-slate-600 border-slate-200";
-      let icon = "📅";
+    function parsePlanStep(raw) {
+      const res = { plan: "", actual: "", status: "ปกติ" };
+      if (!raw || String(raw).trim() === "" || String(raw).trim() === "-") return res;
+      const str = String(raw).trim();
 
-      if (val.includes("ผ่านแล้ว")) {
-        badgeClass = "bg-emerald-50 text-emerald-700 border-emerald-200 font-semibold";
-        icon = "✅";
-      } else if (val.includes("กำลังดำเนินการ")) {
-        badgeClass = "bg-amber-50 text-amber-700 border-amber-200 font-semibold";
-        icon = "⏳";
-      } else if (val.includes("เกินระยะเวลา")) {
-        badgeClass = "bg-rose-50 text-rose-700 border-rose-200 font-semibold";
-        icon = "⚠️";
+      // New structured format: "แผน: ... | จริง: ..." or "แผน: ... | สถานะ: ..."
+      if (str.includes("|") || str.startsWith("แผน:")) {
+        const parts = str.split("|").map(s => s.trim());
+        parts.forEach(p => {
+          if (p.startsWith("แผน:")) {
+            res.plan = p.replace(/^แผน:\s*/, "").trim();
+          } else if (p.startsWith("จริง:")) {
+            res.actual = p.replace(/^จริง:\s*/, "").trim();
+          } else if (p.startsWith("สถานะ:")) {
+            res.status = p.replace(/^สถานะ:\s*/, "").trim();
+          }
+        });
+        return res;
       }
 
-      return `<span class="px-2 py-0.5 rounded text-[10px] border ${badgeClass} whitespace-nowrap">${icon} ${escapeHtml(val)}</span>`;
+      // Legacy formats compatibility
+      if (str.includes("ผ่านแล้ว")) {
+        res.actual = str.replace(/ผ่านแล้ว|\(|\)/g, "").trim();
+      } else if (str.includes("กำลังดำเนินการ")) {
+        res.status = "กำลังดำเนินการ";
+        res.plan = str.replace(/กำลังดำเนินการ|\(|\)/g, "").trim();
+      } else if (str.includes("เกินระยะเวลา")) {
+        res.status = "เกินระยะเวลาตามแผน";
+        res.plan = str.replace(/เกินระยะเวลาตามแผน|\(|\)/g, "").trim();
+      } else {
+        res.plan = str;
+      }
+      return res;
+    }
+
+    function renderStepBadge(val) {
+      const { plan, actual, status } = parsePlanStep(val);
+      if (!plan && !actual && status === "ปกติ") {
+        return `<span class="text-slate-300">-</span>`;
+      }
+
+      // Top Row: Plan (Gray)
+      const planRow = `
+        <div class="flex items-center justify-between gap-1.5 px-2 py-0.5 bg-slate-100 text-slate-600 border-b border-slate-200/80">
+          <span class="text-[9px] font-semibold text-slate-400 flex-shrink-0">แผน</span>
+          <span class="text-[10px] font-medium truncate">${plan ? escapeHtml(plan) : '<span class="text-slate-300">-</span>'}</span>
+        </div>
+      `;
+
+      // Bottom Row: Actual (Green) / Special Status (Amber/Rose) / Waiting
+      let actualRow = "";
+      if (actual) {
+        actualRow = `
+          <div class="flex items-center justify-between gap-1.5 px-2 py-0.5 bg-emerald-50 text-emerald-700 font-semibold">
+            <span class="text-[9px] text-emerald-600 flex-shrink-0">✅ จริง</span>
+            <span class="text-[10px] truncate">${escapeHtml(actual)}</span>
+          </div>
+        `;
+      } else if (status === "กำลังดำเนินการ") {
+        actualRow = `
+          <div class="flex items-center justify-center gap-1 px-2 py-0.5 bg-amber-50 text-amber-700 font-semibold text-[10px]">
+            <span>⏳ กำลังดำเนินการ</span>
+          </div>
+        `;
+      } else if (status === "เกินระยะเวลาตามแผน") {
+        actualRow = `
+          <div class="flex items-center justify-center gap-1 px-2 py-0.5 bg-rose-50 text-rose-700 font-semibold text-[10px]">
+            <span>⚠️ ล่าช้ากว่าแผน</span>
+          </div>
+        `;
+      } else {
+        actualRow = `
+          <div class="flex items-center justify-between gap-1.5 px-2 py-0.5 bg-white text-slate-400">
+            <span class="text-[9px] text-slate-300 flex-shrink-0">จริง</span>
+            <span class="text-[10px] text-slate-300">รอเสนอ</span>
+          </div>
+        `;
+      }
+
+      const borderClass = actual
+        ? "border-emerald-300/90"
+        : (status === "เกินระยะเวลาตามแผน" ? "border-rose-300" : (status === "กำลังดำเนินการ" ? "border-amber-300" : "border-slate-200"));
+
+      return `
+        <div class="inline-flex flex-col w-full min-w-[125px] max-w-[155px] rounded-lg border ${borderClass} overflow-hidden bg-white shadow-2xs text-left">
+          ${planRow}
+          ${actualRow}
+        </div>
+      `;
     }
 
     let planEditMode = "create";
@@ -1820,32 +1931,30 @@
     }
 
     function parsePlanFieldToInputs(prefix, raw) {
-      if (!raw) {
-        document.getElementById(`plan-${prefix}-status`).value = "แผนที่ตั้งไว้";
-        document.getElementById(`plan-${prefix}-date`).value = "";
-        return;
-      }
-      let status = "แผนที่ตั้งไว้";
-      let date = raw;
-      if (raw.includes("ผ่านแล้ว")) {
-        status = "ผ่านแล้ว";
-        date = raw.replace(/ผ่านแล้ว|\(|\)/g, '').trim();
-      } else if (raw.includes("กำลังดำเนินการ")) {
-        status = "กำลังดำเนินการ";
-        date = raw.replace(/กำลังดำเนินการ|\(|\)/g, '').trim();
-      } else if (raw.includes("เกินระยะเวลา")) {
-        status = "เกินระยะเวลาตามแผน";
-        date = raw.replace(/เกินระยะเวลาตามแผน|\(|\)/g, '').trim();
-      }
-      document.getElementById(`plan-${prefix}-status`).value = status;
-      document.getElementById(`plan-${prefix}-date`).value = date;
+      const parsed = parsePlanStep(raw);
+      document.getElementById(`plan-${prefix}-plan`).value = parsed.plan;
+      document.getElementById(`plan-${prefix}-actual`).value = parsed.actual;
+      document.getElementById(`plan-${prefix}-status`).value = parsed.status || "ปกติ";
     }
 
     function buildPlanFieldValue(prefix) {
+      const plan = document.getElementById(`plan-${prefix}-plan`).value.trim();
+      const actual = document.getElementById(`plan-${prefix}-actual`).value.trim();
       const status = document.getElementById(`plan-${prefix}-status`).value;
-      const date = document.getElementById(`plan-${prefix}-date`).value.trim();
-      if (!date) return status === "แผนที่ตั้งไว้" ? "" : status;
-      return status === "แผนที่ตั้งไว้" ? date : `${status} (${date})`;
+
+      if (!plan && !actual) {
+        return status === "ปกติ" ? "" : `สถานะ: ${status}`;
+      }
+      if (plan && actual) {
+        return `แผน: ${plan} | จริง: ${actual}`;
+      }
+      if (!plan && actual) {
+        return `ผ่านแล้ว (${actual})`;
+      }
+      if (plan && status !== "ปกติ") {
+        return `แผน: ${plan} | สถานะ: ${status}`;
+      }
+      return plan;
     }
 
     function closeModalPlan() {
@@ -2126,18 +2235,29 @@
         "ระดับ": "ปวช."
       }));
 
-      const rowsPl = (dataPlan || []).map((item, idx) => ({
-        "ลำดับ": idx + 1,
-        "คณะ/วิทยาลัย": item.faculty_name || "",
-        "ระดับการศึกษา": item.degree_level || "",
-        "ชื่อหลักสูตร": item.program_name || "",
-        "สาขาวิชา": item.major_name || "",
-        "ปี": item.curriculum_year || "",
-        "วิพากษ์": item.step1_critic || "",
-        "ขับเคลื่อน": item.step2_drive || "",
-        "สภาวิชาการ": item.step3_acad_council || "",
-        "สภา ม.": item.step4_univ_council || ""
-      }));
+      const rowsPl = (dataPlan || []).map((item, idx) => {
+        const s1 = parsePlanStep(item.step1_critic);
+        const s2 = parsePlanStep(item.step2_drive);
+        const s3 = parsePlanStep(item.step3_acad_council);
+        const s4 = parsePlanStep(item.step4_univ_council);
+        const fmtActual = (s) => s.actual ? s.actual : (s.status !== "ปกติ" ? s.status : "");
+        return {
+          "ลำดับ": idx + 1,
+          "คณะ/วิทยาลัย": item.faculty_name || "",
+          "ระดับการศึกษา": item.degree_level || "",
+          "ชื่อหลักสูตร": item.program_name || "",
+          "สาขาวิชา": item.major_name || "",
+          "ปี": item.curriculum_year || "",
+          "วิพากษ์ (แผน)": s1.plan,
+          "วิพากษ์ (จริง)": fmtActual(s1),
+          "ขับเคลื่อน (แผน)": s2.plan,
+          "ขับเคลื่อน (จริง)": fmtActual(s2),
+          "สภาวิชาการ (แผน)": s3.plan,
+          "สภาวิชาการ (จริง)": fmtActual(s3),
+          "สภา ม. (แผน)": s4.plan,
+          "สภา ม. (จริง)": fmtActual(s4)
+        };
+      });
 
       const rowsC = (dataCisa || []).map((item, idx) => ({
         "ลำดับ": idx + 1,
@@ -2164,9 +2284,10 @@
           XLSX.utils.book_append_sheet(wb, wsPl, "แผนพัฒนาหลักสูตร");
           XLSX.utils.book_append_sheet(wb, wsC, "ข้อมูล CISA");
 
-          [wsP, wsV, wsPl, wsC].forEach(ws => {
-            ws["!cols"] = [{ wch: 6 }, { wch: 18 }, { wch: 28 }, { wch: 16 }, { wch: 32 }, { wch: 30 }, { wch: 10 }, { wch: 18 }, { wch: 20 }, { wch: 20 }];
+          [wsP, wsV, wsC].forEach(ws => {
+            ws["!cols"] = [{ wch: 6 }, { wch: 18 }, { wch: 28 }, { wch: 16 }, { wch: 32 }, { wch: 30 }, { wch: 18 }, { wch: 22 }, { wch: 22 }, { wch: 18 }, { wch: 20 }, { wch: 20 }];
           });
+          wsPl["!cols"] = [{ wch: 6 }, { wch: 28 }, { wch: 14 }, { wch: 30 }, { wch: 28 }, { wch: 22 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }];
 
           downloadWorkbook(wb, filename, rowsP);
           return;
@@ -2234,24 +2355,35 @@
     }
 
     function exportPlansToExcel() {
-      const rowsPl = (dataPlan || []).map((item, idx) => ({
-        "ลำดับ": idx + 1,
-        "คณะ/วิทยาลัย": item.faculty_name || "",
-        "ระดับการศึกษา": item.degree_level || "",
-        "ชื่อหลักสูตร": item.program_name || "",
-        "สาขาวิชา": item.major_name || "",
-        "ปี": item.curriculum_year || "",
-        "วิพากษ์": item.step1_critic || "",
-        "ขับเคลื่อน": item.step2_drive || "",
-        "สภาวิชาการ": item.step3_acad_council || "",
-        "สภา ม.": item.step4_univ_council || ""
-      }));
+      const rowsPl = (dataPlan || []).map((item, idx) => {
+        const s1 = parsePlanStep(item.step1_critic);
+        const s2 = parsePlanStep(item.step2_drive);
+        const s3 = parsePlanStep(item.step3_acad_council);
+        const s4 = parsePlanStep(item.step4_univ_council);
+        const fmtActual = (s) => s.actual ? s.actual : (s.status !== "ปกติ" ? s.status : "");
+        return {
+          "ลำดับ": idx + 1,
+          "คณะ/วิทยาลัย": item.faculty_name || "",
+          "ระดับการศึกษา": item.degree_level || "",
+          "ชื่อหลักสูตร": item.program_name || "",
+          "สาขาวิชา": item.major_name || "",
+          "ปี": item.curriculum_year || "",
+          "วิพากษ์ (แผน)": s1.plan,
+          "วิพากษ์ (จริง)": fmtActual(s1),
+          "ขับเคลื่อน (แผน)": s2.plan,
+          "ขับเคลื่อน (จริง)": fmtActual(s2),
+          "สภาวิชาการ (แผน)": s3.plan,
+          "สภาวิชาการ (จริง)": fmtActual(s3),
+          "สภา ม. (แผน)": s4.plan,
+          "สภา ม. (จริง)": fmtActual(s4)
+        };
+      });
       const filename = `แผนการพัฒนาหลักสูตร_มทร_พระนคร.xlsx`;
       if (typeof XLSX !== "undefined" && XLSX.utils) {
         try {
           const wb = XLSX.utils.book_new();
           const ws = XLSX.utils.json_to_sheet(rowsPl.length ? rowsPl : [{ "ข้อมูล": "ไม่มีข้อมูล" }]);
-          ws["!cols"] = [{ wch: 6 }, { wch: 28 }, { wch: 16 }, { wch: 32 }, { wch: 30 }, { wch: 10 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 18 }];
+          ws["!cols"] = [{ wch: 6 }, { wch: 28 }, { wch: 14 }, { wch: 30 }, { wch: 28 }, { wch: 22 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }];
           XLSX.utils.book_append_sheet(wb, ws, "แผนพัฒนาหลักสูตร");
           downloadWorkbook(wb, filename, rowsPl);
           return;
