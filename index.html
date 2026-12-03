@@ -423,19 +423,19 @@
       <!-- Full Responsive Table Container -->
       <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden w-full">
         <div class="overflow-x-auto w-full">
-          <table class="w-full text-left text-xs text-slate-700 table-auto">
+          <table class="w-full text-left text-xs text-slate-700 table-fixed min-w-[1220px]">
             <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
               <tr>
-                <th class="py-2.5 px-2 min-w-[105px] max-w-[130px] text-[11px]">คณะ</th>
-                <th class="py-2.5 px-1.5 text-center whitespace-nowrap w-[66px] text-[11px]">ระดับ</th>
-                <th class="py-2.5 px-2 min-w-[105px] max-w-[135px] text-[11px]">หลักสูตร</th>
-                <th class="py-2.5 px-2 min-w-[115px] max-w-[150px] text-[11px]">สาขาวิชา</th>
-                <th class="py-2.5 px-1.5 text-center min-w-[88px] max-w-[108px] text-[11px]">ปี</th>
-                <th class="py-2.5 px-2 text-center min-w-[165px] text-sm font-bold text-slate-800">วิพากษ์<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
-                <th class="py-2.5 px-2 text-center min-w-[165px] text-sm font-bold text-slate-800">ขับเคลื่อน<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
-                <th class="py-2.5 px-2 text-center min-w-[165px] text-sm font-bold text-slate-800">สภาวิชาการ<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
-                <th class="py-2.5 px-2 text-center min-w-[165px] text-sm font-bold text-slate-800">สภา ม.<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
-                <th class="py-2.5 px-1.5 text-center whitespace-nowrap col-manage w-[62px] text-[11px]">จัดการ</th>
+                <th class="py-2.5 px-2.5 w-[12%] text-xs">คณะ</th>
+                <th class="py-2.5 px-1.5 text-center w-[7%] text-xs">ระดับ</th>
+                <th class="py-2.5 px-2.5 w-[11%] text-xs">หลักสูตร</th>
+                <th class="py-2.5 px-2.5 w-[12%] text-xs">สาขาวิชา</th>
+                <th class="py-2.5 px-2 text-center w-[10%] text-xs">ปี</th>
+                <th class="py-2.5 px-1.5 text-center w-[12%] text-sm font-bold text-slate-800">วิพากษ์<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-1.5 text-center w-[12%] text-sm font-bold text-slate-800">ขับเคลื่อน<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-1.5 text-center w-[12%] text-sm font-bold text-slate-800">สภาวิชาการ<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-1.5 text-center w-[12%] text-sm font-bold text-slate-800">สภา ม.<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-1.5 text-center col-manage w-[68px] text-xs">จัดการ</th>
               </tr>
             </thead>
             <tbody id="tbody-plan" class="divide-y divide-slate-100">
@@ -1783,11 +1783,11 @@
       filtered.forEach(item => {
         html += `
           <tr class="hover:bg-slate-50 transition">
-            <td class="py-2.5 px-2 text-[11px] leading-snug font-medium text-slate-800 max-w-[130px]">${escapeHtml(item.faculty_name)}</td>
-            <td class="py-2.5 px-1.5 text-center whitespace-nowrap"><span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(item.degree_level)}</span></td>
-            <td class="py-2.5 px-2 text-[11px] leading-snug text-slate-800 max-w-[135px]">${escapeHtml(item.program_name)}</td>
-            <td class="py-2.5 px-2 text-[11px] leading-snug font-medium text-slate-900 max-w-[150px]">${escapeHtml(item.major_name)}</td>
-            <td class="py-2.5 px-1.5 text-center text-[11px] leading-snug text-slate-600 max-w-[108px]">${escapeHtml(item.curriculum_year || "-")}</td>
+            <td class="py-2.5 px-2.5 text-xs leading-snug font-medium text-slate-800 break-words">${escapeHtml(item.faculty_name)}</td>
+            <td class="py-2.5 px-1.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(item.degree_level)}</span></td>
+            <td class="py-2.5 px-2.5 text-xs leading-snug text-slate-800 break-words">${escapeHtml(item.program_name)}</td>
+            <td class="py-2.5 px-2.5 text-xs leading-snug font-medium text-slate-900 break-words">${escapeHtml(item.major_name)}</td>
+            <td class="py-2.5 px-2 text-center text-xs leading-snug text-slate-600 break-words">${escapeHtml(item.curriculum_year || "-")}</td>
             <td class="py-2 px-1.5 text-center">${renderStepBadge(item.step1_critic)}</td>
             <td class="py-2 px-1.5 text-center">${renderStepBadge(item.step2_drive)}</td>
             <td class="py-2 px-1.5 text-center">${renderStepBadge(item.step3_acad_council)}</td>
@@ -1889,7 +1889,7 @@
         : (status === "เกินระยะเวลาตามแผน" ? "border-rose-300" : (status === "กำลังดำเนินการ" ? "border-amber-300" : "border-slate-200"));
 
       return `
-        <div class="inline-flex flex-col w-full min-w-[155px] max-w-[195px] rounded-lg border ${borderClass} overflow-hidden bg-white shadow-xs text-left">
+        <div class="inline-flex flex-col w-full rounded-lg border ${borderClass} overflow-hidden bg-white shadow-xs text-left">
           ${planRow}
           ${actualRow}
         </div>
