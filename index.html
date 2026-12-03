@@ -275,28 +275,43 @@
               </h4>
               <div class="flex items-center gap-2">
                 <span id="dash-plan-total-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">0 หลักสูตร</span>
-                <button type="button" onclick="switchTab('plan')" class="text-[11px] text-indigo-600 hover:text-indigo-800 font-semibold hover:underline">ดูรายละเอียด →</button>
+                <button type="button" onclick="openPlanWithStatusFilter('')" class="text-[11px] text-indigo-600 hover:text-indigo-800 font-semibold hover:underline">ดูรายละเอียด →</button>
               </div>
             </div>
 
-            <!-- 3 Summary KPI Mini Cards -->
-            <div class="grid grid-cols-3 gap-2 mt-3">
-              <div class="bg-emerald-50/70 border border-emerald-100 rounded-lg p-2.5 text-center">
-                <div class="text-[10px] font-medium text-emerald-700">ผ่าน สภา ม. แล้ว</div>
-                <div id="dash-plan-done" class="text-lg font-bold text-emerald-800 font-mono mt-0.5">0</div>
-              </div>
-              <div class="bg-blue-50/70 border border-blue-100 rounded-lg p-2.5 text-center">
-                <div class="text-[10px] font-medium text-blue-700">กำลังขับเคลื่อน</div>
-                <div id="dash-plan-inprogress" class="text-lg font-bold text-blue-800 font-mono mt-0.5">0</div>
-              </div>
-              <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 text-center">
-                <div class="text-[10px] font-medium text-slate-600">ตามแผน / รอเริ่ม</div>
-                <div id="dash-plan-waiting" class="text-lg font-bold text-slate-700 font-mono mt-0.5">0</div>
+            <!-- 4 Summary KPI Mini Cards (Clickable to filter Tab 4) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+              <button type="button" onclick="openPlanWithStatusFilter('')" class="bg-indigo-50/70 hover:bg-indigo-100/70 border border-indigo-100 rounded-lg p-2 text-center transition">
+                <div class="text-[10px] font-medium text-indigo-700">📋 อยู่ในแผนทั้งหมด</div>
+                <div id="dash-plan-total" class="text-lg font-bold text-indigo-900 font-mono mt-0.5">0</div>
+                <div class="text-[10px] text-indigo-500">หลักสูตร</div>
+              </button>
+              <button type="button" onclick="openPlanWithStatusFilter('on_plan')" class="bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-100 rounded-lg p-2 text-center transition">
+                <div class="text-[10px] font-medium text-emerald-700">✅ เป็นไปตามแผน</div>
+                <div id="dash-plan-onplan" class="text-lg font-bold text-emerald-800 font-mono mt-0.5">0</div>
+                <div id="dash-plan-onplan-pct" class="text-[10px] text-emerald-600/80">0%</div>
+              </button>
+              <button type="button" onclick="openPlanWithStatusFilter('delayed')" class="bg-rose-50/70 hover:bg-rose-100/70 border border-rose-200 rounded-lg p-2 text-center transition">
+                <div class="text-[10px] font-medium text-rose-700">⚠️ ล่าช้ากว่าแผน</div>
+                <div id="dash-plan-delayed" class="text-lg font-bold text-rose-800 font-mono mt-0.5">0</div>
+                <div id="dash-plan-delayed-pct" class="text-[10px] text-rose-600/80">0%</div>
+              </button>
+              <button type="button" onclick="openPlanWithStatusFilter('unplanned')" class="bg-slate-100/90 hover:bg-slate-200/70 border border-slate-200 rounded-lg p-2 text-center transition">
+                <div class="text-[10px] font-medium text-slate-600">📝 ยังไม่กำหนดแผน</div>
+                <div id="dash-plan-unplanned" class="text-lg font-bold text-slate-700 font-mono mt-0.5">0</div>
+                <div id="dash-plan-unplanned-pct" class="text-[10px] text-slate-500">0%</div>
+              </button>
+            </div>
+
+            <!-- Stacked Bar for Plan Status -->
+            <div class="mt-2.5">
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex" id="dash-plan-stacked-bar">
+                <!-- Rendered by JS -->
               </div>
             </div>
 
             <!-- 4 Steps Progress Bars -->
-            <div id="dash-plan-steps" class="space-y-2.5 mt-3.5 text-xs">
+            <div id="dash-plan-steps" class="space-y-2 mt-3 text-xs">
               <!-- Rendered by JS -->
             </div>
           </div>
@@ -480,6 +495,13 @@
             <option value="ปริญญาเอก">ปริญญาเอก</option>
             <option value="ประกาศนียบัตรบัณฑิต">ประกาศนียบัตรบัณฑิต</option>
             <option value="ปวช.">ปวช.</option>
+          </select>
+
+          <select id="filter-plan-status" onchange="filterPlan()" class="border border-slate-200 text-xs rounded-lg px-2.5 py-1.5 bg-slate-50/50 focus:outline-none flex-1 sm:flex-initial">
+            <option value="">ทุกสถานะแผน</option>
+            <option value="on_plan">✅ ดำเนินการเป็นไปตามแผน</option>
+            <option value="delayed">⚠️ ล่าช้ากว่าแผนที่วางไว้</option>
+            <option value="unplanned">📝 ยังไม่กำหนดแผนการดำเนินงาน</option>
           </select>
         </div>
 
@@ -881,7 +903,13 @@
               <label class="block font-bold text-slate-800 text-xs">1. วิพากษ์</label>
               <div>
                 <span class="block text-[10px] font-semibold text-slate-500 mb-0.5">📅 แผนที่กำหนดไว้ (สีเทา)</span>
-                <input type="text" id="plan-step1-plan" placeholder="เช่น ก.ย. 2570" class="w-full border border-slate-200 bg-slate-50/80 rounded-lg p-1.5 text-xs">
+                <div class="flex gap-1.5">
+                  <select id="plan-step1-plan-mode" onchange="togglePlanDateInput('step1')" class="border border-slate-200 bg-slate-50 rounded-lg px-1.5 py-1.5 text-[11px] text-slate-700 font-medium">
+                    <option value="dated">ระบุเดือน/ปี</option>
+                    <option value="unplanned">ยังไม่กำหนดแผน</option>
+                  </select>
+                  <input type="text" id="plan-step1-plan" placeholder="เช่น ก.ย. 2570" class="flex-1 min-w-0 border border-slate-200 bg-slate-50/80 rounded-lg p-1.5 text-xs">
+                </div>
               </div>
               <div>
                 <span class="block text-[10px] font-semibold text-emerald-700 mb-0.5">✅ เสนอเข้าที่ประชุมจริง (สีเขียว)</span>
@@ -899,7 +927,13 @@
               <label class="block font-bold text-slate-800 text-xs">2. ขับเคลื่อน</label>
               <div>
                 <span class="block text-[10px] font-semibold text-slate-500 mb-0.5">📅 แผนที่กำหนดไว้ (สีเทา)</span>
-                <input type="text" id="plan-step2-plan" placeholder="เช่น ต.ค. 2570" class="w-full border border-slate-200 bg-slate-50/80 rounded-lg p-1.5 text-xs">
+                <div class="flex gap-1.5">
+                  <select id="plan-step2-plan-mode" onchange="togglePlanDateInput('step2')" class="border border-slate-200 bg-slate-50 rounded-lg px-1.5 py-1.5 text-[11px] text-slate-700 font-medium">
+                    <option value="dated">ระบุเดือน/ปี</option>
+                    <option value="unplanned">ยังไม่กำหนดแผน</option>
+                  </select>
+                  <input type="text" id="plan-step2-plan" placeholder="เช่น ต.ค. 2570" class="flex-1 min-w-0 border border-slate-200 bg-slate-50/80 rounded-lg p-1.5 text-xs">
+                </div>
               </div>
               <div>
                 <span class="block text-[10px] font-semibold text-emerald-700 mb-0.5">✅ เสนอเข้าที่ประชุมจริง (สีเขียว)</span>
@@ -917,7 +951,13 @@
               <label class="block font-bold text-slate-800 text-xs">3. สภาวิชาการ</label>
               <div>
                 <span class="block text-[10px] font-semibold text-slate-500 mb-0.5">📅 แผนที่กำหนดไว้ (สีเทา)</span>
-                <input type="text" id="plan-step3-plan" placeholder="เช่น พ.ย. 2570" class="w-full border border-slate-200 bg-slate-50/80 rounded-lg p-1.5 text-xs">
+                <div class="flex gap-1.5">
+                  <select id="plan-step3-plan-mode" onchange="togglePlanDateInput('step3')" class="border border-slate-200 bg-slate-50 rounded-lg px-1.5 py-1.5 text-[11px] text-slate-700 font-medium">
+                    <option value="dated">ระบุเดือน/ปี</option>
+                    <option value="unplanned">ยังไม่กำหนดแผน</option>
+                  </select>
+                  <input type="text" id="plan-step3-plan" placeholder="เช่น พ.ย. 2570" class="flex-1 min-w-0 border border-slate-200 bg-slate-50/80 rounded-lg p-1.5 text-xs">
+                </div>
               </div>
               <div>
                 <span class="block text-[10px] font-semibold text-emerald-700 mb-0.5">✅ เสนอเข้าที่ประชุมจริง (สีเขียว)</span>
@@ -935,7 +975,13 @@
               <label class="block font-bold text-slate-800 text-xs">4. สภา ม.</label>
               <div>
                 <span class="block text-[10px] font-semibold text-slate-500 mb-0.5">📅 แผนที่กำหนดไว้ (สีเทา)</span>
-                <input type="text" id="plan-step4-plan" placeholder="เช่น ธ.ค. 2570" class="w-full border border-slate-200 bg-slate-50/80 rounded-lg p-1.5 text-xs">
+                <div class="flex gap-1.5">
+                  <select id="plan-step4-plan-mode" onchange="togglePlanDateInput('step4')" class="border border-slate-200 bg-slate-50 rounded-lg px-1.5 py-1.5 text-[11px] text-slate-700 font-medium">
+                    <option value="dated">ระบุเดือน/ปี</option>
+                    <option value="unplanned">ยังไม่กำหนดแผน</option>
+                  </select>
+                  <input type="text" id="plan-step4-plan" placeholder="เช่น ธ.ค. 2570" class="flex-1 min-w-0 border border-slate-200 bg-slate-50/80 rounded-lg p-1.5 text-xs">
+                </div>
               </div>
               <div>
                 <span class="block text-[10px] font-semibold text-emerald-700 mb-0.5">✅ เสนอเข้าที่ประชุมจริง (สีเขียว)</span>
@@ -1585,14 +1631,103 @@
       renderDashboardCisa();
     }
 
+    function openPlanWithStatusFilter(statusVal) {
+      const sel = document.getElementById("filter-plan-status");
+      if (sel) sel.value = statusVal || "";
+      switchTab("plan");
+      filterPlan();
+    }
+
+    function parseThaiMonthYear(str) {
+      if (!str) return null;
+      const s = String(str).trim();
+      if (!s || s === "-" || s.includes("ยังไม่กำหนดแผน")) return null;
+      const months = [
+        { keys: ["มกราคม", "ม.ค.", "มค"], m: 1 },
+        { keys: ["กุมภาพันธ์", "ก.พ.", "กพ"], m: 2 },
+        { keys: ["มีนาคม", "มี.ค.", "มีค"], m: 3 },
+        { keys: ["เมษายน", "เม.ย.", "เมย"], m: 4 },
+        { keys: ["พฤษภาคม", "พ.ค.", "พค"], m: 5 },
+        { keys: ["มิถุนายน", "มิ.ย.", "มิย"], m: 6 },
+        { keys: ["กรกฎาคม", "ก.ค.", "กค"], m: 7 },
+        { keys: ["สิงหาคม", "ส.ค.", "สค"], m: 8 },
+        { keys: ["กันยายน", "ก.ย.", "กย"], m: 9 },
+        { keys: ["ตุลาคม", "ต.ค.", "ตค"], m: 10 },
+        { keys: ["พฤศจิกายน", "พ.ย.", "พย"], m: 11 },
+        { keys: ["ธันวาคม", "ธ.ค.", "ธค"], m: 12 }
+      ];
+      let month = null;
+      for (const item of months) {
+        if (item.keys.some(k => s.includes(k))) {
+          month = item.m;
+          break;
+        }
+      }
+      if (!month) return null;
+
+      let yearBE = null;
+      const m4 = s.match(/(25\d{2})/);
+      if (m4) {
+        yearBE = parseInt(m4[1], 10);
+      } else {
+        const m2 = s.match(/(?:^|\D)([6-9]\d)\s*$/);
+        if (m2) yearBE = 2500 + parseInt(m2[1], 10);
+      }
+      if (!yearBE) return null;
+      return yearBE * 12 + month;
+    }
+
+    function getCurrentThaiMonthIdx() {
+      const now = new Date();
+      return (now.getFullYear() + 543) * 12 + (now.getMonth() + 1);
+    }
+
+    function isPlanStepDelayed(parsed) {
+      if (!parsed) return false;
+      if (parsed.status === "เกินระยะเวลาตามแผน") return true;
+      if (!parsed.plan || parsed.plan === "ยังไม่กำหนดแผน") return false;
+
+      const planIdx = parseThaiMonthYear(parsed.plan);
+      if (!planIdx) return false;
+
+      if (parsed.actual) {
+        const actIdx = parseThaiMonthYear(parsed.actual);
+        if (actIdx && actIdx > planIdx) return true;
+        return false;
+      } else {
+        const nowIdx = getCurrentThaiMonthIdx();
+        return nowIdx > planIdx;
+      }
+    }
+
+    function classifyPlanItem(item) {
+      const steps = [
+        parsePlanStep(item.step1_critic),
+        parsePlanStep(item.step2_drive),
+        parsePlanStep(item.step3_acad_council),
+        parsePlanStep(item.step4_univ_council)
+      ];
+
+      const hasActual = steps.some(s => Boolean(s.actual));
+      const hasDatedPlan = steps.some(s => Boolean(s.plan) && s.plan !== "ยังไม่กำหนดแผน");
+
+      if (!hasActual && !hasDatedPlan) {
+        return "unplanned";
+      }
+      if (steps.some(s => isPlanStepDelayed(s))) {
+        return "delayed";
+      }
+      return "on_plan";
+    }
+
     function renderDashboardPlans() {
       const total = dataPlan.length;
       const badge = document.getElementById("dash-plan-total-badge");
       if (badge) badge.textContent = `${total} หลักสูตร`;
 
-      let doneCount = 0;
-      let inProgressCount = 0;
-      let waitingCount = 0;
+      let onPlanCount = 0;
+      let delayedCount = 0;
+      let unplannedCount = 0;
 
       const stepDefs = [
         { key: "step1_critic", label: "1. วิพากษ์", color: "bg-sky-500" },
@@ -1603,34 +1738,57 @@
       const stepStats = stepDefs.map(d => ({ ...d, actual: 0, planned: 0, ongoing: 0, delayed: 0 }));
 
       dataPlan.forEach(item => {
-        const s1 = parsePlanStep(item.step1_critic);
-        const s2 = parsePlanStep(item.step2_drive);
-        const s3 = parsePlanStep(item.step3_acad_council);
-        const s4 = parsePlanStep(item.step4_univ_council);
-        const parsedArr = [s1, s2, s3, s4];
+        const cls = classifyPlanItem(item);
+        if (cls === "unplanned") unplannedCount++;
+        else if (cls === "delayed") delayedCount++;
+        else onPlanCount++;
 
-        if (s4.actual) {
-          doneCount++;
-        } else if (s1.actual || s2.actual || s3.actual || parsedArr.some(s => s.status === "กำลังดำเนินการ")) {
-          inProgressCount++;
-        } else {
-          waitingCount++;
-        }
+        const parsedArr = [
+          parsePlanStep(item.step1_critic),
+          parsePlanStep(item.step2_drive),
+          parsePlanStep(item.step3_acad_council),
+          parsePlanStep(item.step4_univ_council)
+        ];
 
         parsedArr.forEach((s, idx) => {
-          if (s.actual) stepStats[idx].actual++;
-          else if (s.status === "เกินระยะเวลาตามแผน") stepStats[idx].delayed++;
-          else if (s.status === "กำลังดำเนินการ") stepStats[idx].ongoing++;
-          else if (s.plan) stepStats[idx].planned++;
+          if (s.actual) {
+            stepStats[idx].actual++;
+            if (isPlanStepDelayed(s)) stepStats[idx].delayed++;
+          } else if (isPlanStepDelayed(s)) {
+            stepStats[idx].delayed++;
+          } else if (s.status === "กำลังดำเนินการ") {
+            stepStats[idx].ongoing++;
+          } else if (s.plan && s.plan !== "ยังไม่กำหนดแผน") {
+            stepStats[idx].planned++;
+          }
         });
       });
 
-      const elDone = document.getElementById("dash-plan-done");
-      const elInProg = document.getElementById("dash-plan-inprogress");
-      const elWait = document.getElementById("dash-plan-waiting");
-      if (elDone) elDone.textContent = doneCount;
-      if (elInProg) elInProg.textContent = inProgressCount;
-      if (elWait) elWait.textContent = waitingCount;
+      const pctOnPlan = total > 0 ? Math.round((onPlanCount / total) * 100) : 0;
+      const pctDelayed = total > 0 ? Math.round((delayedCount / total) * 100) : 0;
+      const pctUnplanned = total > 0 ? Math.round((unplannedCount / total) * 100) : 0;
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt("dash-plan-total", total);
+      setTxt("dash-plan-onplan", onPlanCount);
+      setTxt("dash-plan-onplan-pct", `${pctOnPlan}%`);
+      setTxt("dash-plan-delayed", delayedCount);
+      setTxt("dash-plan-delayed-pct", `${pctDelayed}%`);
+      setTxt("dash-plan-unplanned", unplannedCount);
+      setTxt("dash-plan-unplanned-pct", `${pctUnplanned}%`);
+
+      const bar = document.getElementById("dash-plan-stacked-bar");
+      if (bar) {
+        if (total === 0) {
+          bar.innerHTML = "";
+        } else {
+          bar.innerHTML = `
+            <div class="h-full bg-emerald-500 transition-all duration-500" style="width: ${(onPlanCount / total) * 100}%" title="เป็นไปตามแผน: ${onPlanCount}"></div>
+            <div class="h-full bg-rose-500 transition-all duration-500" style="width: ${(delayedCount / total) * 100}%" title="ล่าช้ากว่าแผน: ${delayedCount}"></div>
+            <div class="h-full bg-slate-300 transition-all duration-500" style="width: ${(unplannedCount / total) * 100}%" title="ยังไม่กำหนดแผน: ${unplannedCount}"></div>
+          `;
+        }
+      }
 
       const container = document.getElementById("dash-plan-steps");
       if (!container) return;
@@ -1643,7 +1801,7 @@
         const pct = total > 0 ? Math.round((st.actual / total) * 100) : 0;
         let extraBadges = "";
         if (st.ongoing > 0) extraBadges += `<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px]">⏳ ${st.ongoing}</span>`;
-        if (st.delayed > 0) extraBadges += `<span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10px]">⚠️ ${st.delayed}</span>`;
+        if (st.delayed > 0) extraBadges += `<span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10px]">⚠️ ล่าช้า ${st.delayed}</span>`;
         return `
           <div class="space-y-1">
             <div class="flex items-center justify-between text-xs">
@@ -2012,6 +2170,7 @@
       const q = (document.getElementById("search-plan").value || "").toLowerCase().trim();
       const fFac = document.getElementById("filter-plan-fac").value;
       const fLevel = document.getElementById("filter-plan-level").value;
+      const fStatus = document.getElementById("filter-plan-status")?.value || "";
 
       const filtered = dataPlan.filter(item => {
         const matchQ = !q || (
@@ -2021,14 +2180,15 @@
         );
         const matchFac = !fFac || item.faculty_name === fFac;
         const matchLevel = !fLevel || item.degree_level === fLevel;
-        return matchQ && matchFac && matchLevel;
+        const matchStatus = !fStatus || classifyPlanItem(item) === fStatus;
+        return matchQ && matchFac && matchLevel && matchStatus;
       });
 
       document.getElementById("plan-count-label").textContent = `แสดง ${filtered.length} จาก ${dataPlan.length} รายการ`;
 
       const tbody = document.getElementById("tbody-plan");
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="10" class="text-center py-8 text-slate-400">ไม่พบข้อมูลแผนการพัฒนาหลักสูตรในปีการศึกษา ${currentYear}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="text-center py-8 text-slate-400">ไม่พบข้อมูลแผนการพัฒนาหลักสูตรตามเงื่อนไขที่เลือก</td></tr>`;
         return;
       }
 
@@ -2094,26 +2254,41 @@
     }
 
     function renderStepBadge(val) {
-      const { plan, actual, status } = parsePlanStep(val);
+      const parsed = parsePlanStep(val);
+      const { plan, actual, status } = parsed;
       if (!plan && !actual && status === "ปกติ") {
         return `<span class="text-slate-300">-</span>`;
       }
 
+      const isUnplanned = plan === "ยังไม่กำหนดแผน";
+      const delayed = isPlanStepDelayed(parsed);
+
       // Top Row: Plan (Gray)
+      const planDisplay = isUnplanned
+        ? `<span class="text-slate-400 italic text-[10px]">ยังไม่กำหนดแผน</span>`
+        : (plan ? escapeHtml(plan) : `<span class="text-slate-300">-</span>`);
+
       const planRow = `
         <div class="flex items-center justify-between gap-1.5 px-2 py-0.5 bg-slate-100 text-slate-700 border-b border-slate-200/80">
           <span class="text-[10px] font-medium text-slate-500 flex-shrink-0">แผน</span>
-          <span class="text-[11px] font-medium whitespace-nowrap">${plan ? escapeHtml(plan) : '<span class="text-slate-300">-</span>'}</span>
+          <span class="text-[11px] font-medium whitespace-nowrap truncate">${planDisplay}</span>
         </div>
       `;
 
-      // Bottom Row: Actual (Green) / Special Status (Amber/Rose) / Waiting
+      // Bottom Row: Actual (Green) / Delayed (Rose) / Ongoing (Amber) / Waiting
       let actualRow = "";
       if (actual) {
+        const lateTag = delayed ? `<span class="ml-0.5 text-[9px] px-1 rounded bg-rose-100 text-rose-700 font-semibold">ช้า</span>` : "";
         actualRow = `
-          <div class="flex items-center justify-between gap-1.5 px-2 py-0.5 bg-emerald-50 text-emerald-700">
+          <div class="flex items-center justify-between gap-1 px-2 py-0.5 bg-emerald-50 text-emerald-700">
             <span class="text-[10px] font-semibold text-emerald-600 flex-shrink-0">✅ จริง</span>
-            <span class="text-[11px] font-semibold whitespace-nowrap">${escapeHtml(actual)}</span>
+            <span class="text-[11px] font-semibold whitespace-nowrap truncate">${escapeHtml(actual)}${lateTag}</span>
+          </div>
+        `;
+      } else if (delayed) {
+        actualRow = `
+          <div class="flex items-center justify-center gap-1 px-2 py-0.5 bg-rose-50 text-rose-700 font-semibold text-[11px] whitespace-nowrap">
+            <span>⚠️ ล่าช้ากว่าแผน</span>
           </div>
         `;
       } else if (status === "กำลังดำเนินการ") {
@@ -2122,24 +2297,18 @@
             <span>⏳ กำลังดำเนินการ</span>
           </div>
         `;
-      } else if (status === "เกินระยะเวลาตามแผน") {
-        actualRow = `
-          <div class="flex items-center justify-center gap-1 px-2 py-0.5 bg-rose-50 text-rose-700 font-semibold text-[11px] whitespace-nowrap">
-            <span>⚠️ ล่าช้ากว่าแผน</span>
-          </div>
-        `;
       } else {
         actualRow = `
           <div class="flex items-center justify-between gap-1.5 px-2 py-0.5 bg-white text-slate-400">
             <span class="text-[10px] text-slate-300 flex-shrink-0">จริง</span>
-            <span class="text-[11px] text-slate-300">รอเสนอ</span>
+            <span class="text-[11px] text-slate-300">${isUnplanned ? '-' : 'รอเสนอ'}</span>
           </div>
         `;
       }
 
-      const borderClass = actual
-        ? "border-emerald-300"
-        : (status === "เกินระยะเวลาตามแผน" ? "border-rose-300" : (status === "กำลังดำเนินการ" ? "border-amber-300" : "border-slate-200"));
+      const borderClass = delayed
+        ? "border-rose-300"
+        : (actual ? "border-emerald-300" : (status === "กำลังดำเนินการ" ? "border-amber-300" : "border-slate-200"));
 
       return `
         <div class="inline-flex flex-col w-full rounded-lg border ${borderClass} overflow-hidden bg-white shadow-xs text-left">
@@ -2178,20 +2347,52 @@
         title.textContent = "เพิ่มแผนการพัฒนาหลักสูตร";
         document.getElementById("form-plan").reset();
         document.getElementById("plan-year").value = `ปรับปรุง พ.ศ. ${currentYear}`;
+        ["step1", "step2", "step3", "step4"].forEach(p => {
+          document.getElementById(`plan-${p}-plan-mode`).value = "dated";
+          togglePlanDateInput(p);
+        });
       }
 
       document.getElementById("modal-plan").classList.remove("hidden");
     }
 
+    function togglePlanDateInput(prefix) {
+      const mode = document.getElementById(`plan-${prefix}-plan-mode`)?.value || "dated";
+      const input = document.getElementById(`plan-${prefix}-plan`);
+      if (!input) return;
+      if (mode === "unplanned") {
+        input.value = "";
+        input.disabled = true;
+        input.placeholder = "ยังไม่กำหนดแผน";
+        input.classList.add("bg-slate-200/70", "text-slate-400", "cursor-not-allowed");
+      } else {
+        input.disabled = false;
+        input.placeholder = "เช่น ก.ย. 2570";
+        input.classList.remove("bg-slate-200/70", "text-slate-400", "cursor-not-allowed");
+      }
+    }
+
     function parsePlanFieldToInputs(prefix, raw) {
       const parsed = parsePlanStep(raw);
-      document.getElementById(`plan-${prefix}-plan`).value = parsed.plan;
+      const modeEl = document.getElementById(`plan-${prefix}-plan-mode`);
+      const planEl = document.getElementById(`plan-${prefix}-plan`);
+
+      if (parsed.plan === "ยังไม่กำหนดแผน") {
+        if (modeEl) modeEl.value = "unplanned";
+        togglePlanDateInput(prefix);
+      } else {
+        if (modeEl) modeEl.value = "dated";
+        togglePlanDateInput(prefix);
+        if (planEl) planEl.value = parsed.plan;
+      }
+
       document.getElementById(`plan-${prefix}-actual`).value = parsed.actual;
       document.getElementById(`plan-${prefix}-status`).value = parsed.status || "ปกติ";
     }
 
     function buildPlanFieldValue(prefix) {
-      const plan = document.getElementById(`plan-${prefix}-plan`).value.trim();
+      const mode = document.getElementById(`plan-${prefix}-plan-mode`)?.value || "dated";
+      const plan = mode === "unplanned" ? "ยังไม่กำหนดแผน" : document.getElementById(`plan-${prefix}-plan`).value.trim();
       const actual = document.getElementById(`plan-${prefix}-actual`).value.trim();
       const status = document.getElementById(`plan-${prefix}-status`).value;
 
