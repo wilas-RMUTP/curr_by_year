@@ -310,9 +310,38 @@
               </div>
             </div>
 
+            <!-- Breakdown by Year (แยกสถานะตามคอลัมน์ ปี) -->
+            <div class="mt-3">
+              <div class="text-[11px] font-semibold text-slate-600 mb-1.5 flex items-center justify-between">
+                <span>📅 จำแนกสถานะตามปี (พ.ศ.)</span>
+                <span class="text-[10px] text-slate-400 font-normal">คลิกที่ตัวเลขเพื่อกรองดูรายชื่อ</span>
+              </div>
+              <div class="border border-slate-200/80 rounded-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-[11px] text-slate-700">
+                    <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200/80">
+                      <tr>
+                        <th class="py-1.5 px-2.5">ปีหลักสูตร</th>
+                        <th class="py-1.5 px-2 text-center w-[56px]">รวม</th>
+                        <th class="py-1.5 px-2 text-center w-[68px] text-emerald-700">ตามแผน</th>
+                        <th class="py-1.5 px-2 text-center w-[64px] text-rose-700">ล่าช้า</th>
+                        <th class="py-1.5 px-2 text-center w-[76px] text-slate-500">ไม่ระบุแผน</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dash-plan-by-year" class="divide-y divide-slate-100">
+                      <!-- Rendered by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
             <!-- 4 Steps Progress Bars -->
-            <div id="dash-plan-steps" class="space-y-2 mt-3 text-xs">
-              <!-- Rendered by JS -->
+            <div class="mt-3 pt-2.5 border-t border-slate-100">
+              <div class="text-[11px] font-semibold text-slate-600 mb-2">ความคืบหน้ารายขั้นตอน (4 ขั้นตอน)</div>
+              <div id="dash-plan-steps" class="space-y-2 text-xs">
+                <!-- Rendered by JS -->
+              </div>
             </div>
           </div>
         </div>
@@ -495,6 +524,10 @@
             <option value="ปริญญาเอก">ปริญญาเอก</option>
             <option value="ประกาศนียบัตรบัณฑิต">ประกาศนียบัตรบัณฑิต</option>
             <option value="ปวช.">ปวช.</option>
+          </select>
+
+          <select id="filter-plan-year" onchange="filterPlan()" class="border border-slate-200 text-xs rounded-lg px-2.5 py-1.5 bg-slate-50/50 focus:outline-none flex-1 sm:flex-initial">
+            <option value="">ทุกปี (พ.ศ.)</option>
           </select>
 
           <select id="filter-plan-status" onchange="filterPlan()" class="border border-slate-200 text-xs rounded-lg px-2.5 py-1.5 bg-slate-50/50 focus:outline-none flex-1 sm:flex-initial">
@@ -1631,9 +1664,20 @@
       renderDashboardCisa();
     }
 
-    function openPlanWithStatusFilter(statusVal) {
-      const sel = document.getElementById("filter-plan-status");
-      if (sel) sel.value = statusVal || "";
+    function extractPlanYearKey(raw) {
+      if (!raw) return "ไม่ระบุปี";
+      const s = String(raw).trim();
+      if (!s || s === "-") return "ไม่ระบุปี";
+      const m4 = s.match(/(25\d{2})/);
+      if (m4) return `พ.ศ. ${m4[1]}`;
+      return s;
+    }
+
+    function openPlanWithStatusFilter(statusVal, yearVal = "") {
+      const selStatus = document.getElementById("filter-plan-status");
+      const selYear = document.getElementById("filter-plan-year");
+      if (selStatus) selStatus.value = statusVal || "";
+      if (selYear) selYear.value = yearVal || "";
       switchTab("plan");
       filterPlan();
     }
@@ -1728,6 +1772,7 @@
       let onPlanCount = 0;
       let delayedCount = 0;
       let unplannedCount = 0;
+      const yearMap = {};
 
       const stepDefs = [
         { key: "step1_critic", label: "1. วิพากษ์", color: "bg-sky-500" },
@@ -1742,6 +1787,16 @@
         if (cls === "unplanned") unplannedCount++;
         else if (cls === "delayed") delayedCount++;
         else onPlanCount++;
+
+        const yrKey = extractPlanYearKey(item.curriculum_year);
+        if (!yearMap[yrKey]) {
+          yearMap[yrKey] = { total: 0, on_plan: 0, delayed: 0, unplanned: 0, revised: 0, newCurr: 0 };
+        }
+        yearMap[yrKey].total++;
+        yearMap[yrKey][cls]++;
+        const rawYr = String(item.curriculum_year || "");
+        if (rawYr.includes("ใหม่")) yearMap[yrKey].newCurr++;
+        else if (rawYr.includes("ปรับปรุง")) yearMap[yrKey].revised++;
 
         const parsedArr = [
           parsePlanStep(item.step1_critic),
@@ -1787,6 +1842,66 @@
             <div class="h-full bg-rose-500 transition-all duration-500" style="width: ${(delayedCount / total) * 100}%" title="ล่าช้ากว่าแผน: ${delayedCount}"></div>
             <div class="h-full bg-slate-300 transition-all duration-500" style="width: ${(unplannedCount / total) * 100}%" title="ยังไม่กำหนดแผน: ${unplannedCount}"></div>
           `;
+        }
+      }
+
+      // Populate #filter-plan-year dropdown dynamically (preserving current selection)
+      const sortedYears = Object.keys(yearMap).sort((a, b) => {
+        const na = parseInt((a.match(/\d{4}/) || ["9999"])[0], 10);
+        const nb = parseInt((b.match(/\d{4}/) || ["9999"])[0], 10);
+        return na !== nb ? na - nb : a.localeCompare(b, "th");
+      });
+
+      const yearSelect = document.getElementById("filter-plan-year");
+      if (yearSelect) {
+        const prevVal = yearSelect.value;
+        yearSelect.innerHTML = `<option value="">ทุกปี (พ.ศ.)</option>` +
+          sortedYears.map(yr => `<option value="${escapeHtml(yr)}">${escapeHtml(yr)} (${yearMap[yr].total})</option>`).join("");
+        if (sortedYears.includes(prevVal)) yearSelect.value = prevVal;
+      }
+
+      // Render #dash-plan-by-year table
+      const yearTbody = document.getElementById("dash-plan-by-year");
+      if (yearTbody) {
+        if (sortedYears.length === 0) {
+          yearTbody.innerHTML = `<tr><td colspan="5" class="text-center py-3 text-slate-400">ยังไม่มีข้อมูล</td></tr>`;
+        } else {
+          yearTbody.innerHTML = sortedYears.map(yr => {
+            const st = yearMap[yr];
+            const subParts = [];
+            if (st.revised > 0) subParts.push(`ปรับปรุง ${st.revised}`);
+            if (st.newCurr > 0) subParts.push(`ใหม่ ${st.newCurr}`);
+            const subText = subParts.length > 0 ? `<div class="text-[10px] text-slate-400 font-normal">${subParts.join(" / ")}</div>` : "";
+            const safeYr = escapeHtml(yr).replace(/'/g, "\\'");
+            return `
+              <tr class="hover:bg-slate-50 transition">
+                <td class="py-1.5 px-2.5 font-semibold text-slate-800">
+                  <button type="button" onclick="openPlanWithStatusFilter('', '${safeYr}')" class="text-left hover:text-indigo-700 hover:underline">
+                    ${escapeHtml(yr)}
+                  </button>
+                  ${subText}
+                </td>
+                <td class="py-1.5 px-2 text-center font-mono font-bold text-indigo-800">
+                  <button type="button" onclick="openPlanWithStatusFilter('', '${safeYr}')" class="px-1.5 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 transition">${st.total}</button>
+                </td>
+                <td class="py-1.5 px-2 text-center font-mono">
+                  ${st.on_plan > 0
+                    ? `<button type="button" onclick="openPlanWithStatusFilter('on_plan', '${safeYr}')" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold border border-emerald-200 transition">${st.on_plan}</button>`
+                    : `<span class="text-slate-300">0</span>`}
+                </td>
+                <td class="py-1.5 px-2 text-center font-mono">
+                  ${st.delayed > 0
+                    ? `<button type="button" onclick="openPlanWithStatusFilter('delayed', '${safeYr}')" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold border border-rose-200 transition">${st.delayed}</button>`
+                    : `<span class="text-slate-300">0</span>`}
+                </td>
+                <td class="py-1.5 px-2 text-center font-mono">
+                  ${st.unplanned > 0
+                    ? `<button type="button" onclick="openPlanWithStatusFilter('unplanned', '${safeYr}')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold border border-slate-200 transition">${st.unplanned}</button>`
+                    : `<span class="text-slate-300">0</span>`}
+                </td>
+              </tr>
+            `;
+          }).join("");
         }
       }
 
@@ -2170,18 +2285,21 @@
       const q = (document.getElementById("search-plan").value || "").toLowerCase().trim();
       const fFac = document.getElementById("filter-plan-fac").value;
       const fLevel = document.getElementById("filter-plan-level").value;
+      const fYear = document.getElementById("filter-plan-year")?.value || "";
       const fStatus = document.getElementById("filter-plan-status")?.value || "";
 
       const filtered = dataPlan.filter(item => {
         const matchQ = !q || (
           (item.faculty_name || "").toLowerCase().includes(q) ||
           (item.program_name || "").toLowerCase().includes(q) ||
-          (item.major_name || "").toLowerCase().includes(q)
+          (item.major_name || "").toLowerCase().includes(q) ||
+          (item.curriculum_year || "").toLowerCase().includes(q)
         );
         const matchFac = !fFac || item.faculty_name === fFac;
         const matchLevel = !fLevel || item.degree_level === fLevel;
+        const matchYear = !fYear || extractPlanYearKey(item.curriculum_year) === fYear;
         const matchStatus = !fStatus || classifyPlanItem(item) === fStatus;
-        return matchQ && matchFac && matchLevel && matchStatus;
+        return matchQ && matchFac && matchLevel && matchYear && matchStatus;
       });
 
       document.getElementById("plan-count-label").textContent = `แสดง ${filtered.length} จาก ${dataPlan.length} รายการ`;
