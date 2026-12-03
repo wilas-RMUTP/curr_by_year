@@ -401,23 +401,23 @@
       </div>
 
       <!-- Legend Bar: Plan vs Actual Comparison Guide -->
-      <div class="bg-white px-3.5 py-2 rounded-xl border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-[11px]">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="font-semibold text-slate-600">คำอธิบายการเปรียบเทียบ:</span>
-          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-medium">
-            <span class="w-2 h-2 rounded-full bg-slate-400"></span> แถวบน (สีเทา) = เดือนตามแผนที่กำหนดไว้
+      <div class="bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <span class="font-bold text-slate-700">คำอธิบายการเปรียบเทียบ:</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> แถวบน (สีเทา) = แผนที่กำหนดไว้
           </span>
-          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> แถวล่าง (สีเขียว) = เดือนที่เสนอเข้าที่ประชุมจริง
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> แถวล่าง (สีเขียว) = เสนอเข้าที่ประชุมจริง
           </span>
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 font-medium">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 border border-amber-200 font-semibold">
             ⏳ กำลังดำเนินการ
           </span>
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 font-medium">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 border border-rose-200 font-semibold">
             ⚠️ ล่าช้ากว่าแผน
           </span>
         </div>
-        <span class="md:hidden text-[10px] text-slate-400">👆 ปัดซ้าย-ขวาเพื่อดูทุกขั้นตอน</span>
+        <span class="md:hidden text-[11px] text-slate-400">👆 ปัดซ้าย-ขวาเพื่อดูทุกขั้นตอน</span>
       </div>
 
       <!-- Full Responsive Table Container -->
@@ -426,16 +426,16 @@
           <table class="w-full text-left text-xs text-slate-700 table-auto">
             <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
               <tr>
-                <th class="py-2.5 px-2.5 sm:px-3.5 min-w-[140px]">คณะ</th>
-                <th class="py-2.5 px-2 text-center whitespace-nowrap w-[80px]">ระดับ</th>
-                <th class="py-2.5 px-2.5 sm:px-3.5 min-w-[155px]">หลักสูตร</th>
-                <th class="py-2.5 px-2.5 sm:px-3.5 min-w-[165px]">สาขาวิชา</th>
-                <th class="py-2.5 px-2 text-center whitespace-nowrap min-w-[115px]">ปี</th>
-                <th class="py-2.5 px-2 text-center min-w-[145px]">วิพากษ์<div class="text-[10px] font-normal text-slate-400">(แผน / จริง)</div></th>
-                <th class="py-2.5 px-2 text-center min-w-[145px]">ขับเคลื่อน<div class="text-[10px] font-normal text-slate-400">(แผน / จริง)</div></th>
-                <th class="py-2.5 px-2 text-center min-w-[145px]">สภาวิชาการ<div class="text-[10px] font-normal text-slate-400">(แผน / จริง)</div></th>
-                <th class="py-2.5 px-2 text-center min-w-[145px]">สภา ม.<div class="text-[10px] font-normal text-slate-400">(แผน / จริง)</div></th>
-                <th class="py-2.5 px-2 text-center whitespace-nowrap col-manage w-[70px]">จัดการ</th>
+                <th class="py-2.5 px-2 min-w-[105px] max-w-[130px] text-[11px]">คณะ</th>
+                <th class="py-2.5 px-1.5 text-center whitespace-nowrap w-[66px] text-[11px]">ระดับ</th>
+                <th class="py-2.5 px-2 min-w-[105px] max-w-[135px] text-[11px]">หลักสูตร</th>
+                <th class="py-2.5 px-2 min-w-[115px] max-w-[150px] text-[11px]">สาขาวิชา</th>
+                <th class="py-2.5 px-1.5 text-center min-w-[88px] max-w-[108px] text-[11px]">ปี</th>
+                <th class="py-2.5 px-2 text-center min-w-[165px] text-sm font-bold text-slate-800">วิพากษ์<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-2 text-center min-w-[165px] text-sm font-bold text-slate-800">ขับเคลื่อน<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-2 text-center min-w-[165px] text-sm font-bold text-slate-800">สภาวิชาการ<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-2 text-center min-w-[165px] text-sm font-bold text-slate-800">สภา ม.<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-1.5 text-center whitespace-nowrap col-manage w-[62px] text-[11px]">จัดการ</th>
               </tr>
             </thead>
             <tbody id="tbody-plan" class="divide-y divide-slate-100">
@@ -1783,15 +1783,15 @@
       filtered.forEach(item => {
         html += `
           <tr class="hover:bg-slate-50 transition">
-            <td class="py-2.5 px-2.5 sm:px-3.5 font-medium text-slate-800">${escapeHtml(item.faculty_name)}</td>
-            <td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(item.degree_level)}</span></td>
-            <td class="py-2.5 px-2.5 sm:px-3.5 text-slate-800">${escapeHtml(item.program_name)}</td>
-            <td class="py-2.5 px-2.5 sm:px-3.5 font-medium text-slate-900">${escapeHtml(item.major_name)}</td>
-            <td class="py-2.5 px-2 text-center text-slate-600 whitespace-nowrap font-mono">${escapeHtml(item.curriculum_year || "-")}</td>
-            <td class="py-2.5 px-2 text-center">${renderStepBadge(item.step1_critic)}</td>
-            <td class="py-2.5 px-2 text-center">${renderStepBadge(item.step2_drive)}</td>
-            <td class="py-2.5 px-2 text-center">${renderStepBadge(item.step3_acad_council)}</td>
-            <td class="py-2.5 px-2 text-center">${renderStepBadge(item.step4_univ_council)}</td>
+            <td class="py-2.5 px-2 text-[11px] leading-snug font-medium text-slate-800 max-w-[130px]">${escapeHtml(item.faculty_name)}</td>
+            <td class="py-2.5 px-1.5 text-center whitespace-nowrap"><span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(item.degree_level)}</span></td>
+            <td class="py-2.5 px-2 text-[11px] leading-snug text-slate-800 max-w-[135px]">${escapeHtml(item.program_name)}</td>
+            <td class="py-2.5 px-2 text-[11px] leading-snug font-medium text-slate-900 max-w-[150px]">${escapeHtml(item.major_name)}</td>
+            <td class="py-2.5 px-1.5 text-center text-[11px] leading-snug text-slate-600 max-w-[108px]">${escapeHtml(item.curriculum_year || "-")}</td>
+            <td class="py-2 px-1.5 text-center">${renderStepBadge(item.step1_critic)}</td>
+            <td class="py-2 px-1.5 text-center">${renderStepBadge(item.step2_drive)}</td>
+            <td class="py-2 px-1.5 text-center">${renderStepBadge(item.step3_acad_council)}</td>
+            <td class="py-2 px-1.5 text-center">${renderStepBadge(item.step4_univ_council)}</td>
             <td class="py-2.5 px-2 text-center whitespace-nowrap col-manage ${isAdmin ? '' : 'hidden'}">
               <div class="flex justify-center items-center gap-1">
                 <button type="button" onclick="openModalPlan('edit', ${item.id})" title="แก้ไข" class="p-1 text-indigo-600 hover:bg-indigo-50 rounded">✏️</button>
@@ -1848,9 +1848,9 @@
 
       // Top Row: Plan (Gray)
       const planRow = `
-        <div class="flex items-center justify-between gap-1.5 px-2 py-0.5 bg-slate-100 text-slate-600 border-b border-slate-200/80">
-          <span class="text-[9px] font-semibold text-slate-400 flex-shrink-0">แผน</span>
-          <span class="text-[10px] font-medium truncate">${plan ? escapeHtml(plan) : '<span class="text-slate-300">-</span>'}</span>
+        <div class="flex items-center justify-between gap-2 px-2.5 py-1 bg-slate-100 text-slate-700 border-b border-slate-200/90">
+          <span class="text-xs font-semibold text-slate-500 flex-shrink-0">แผน</span>
+          <span class="text-[13px] font-semibold whitespace-nowrap">${plan ? escapeHtml(plan) : '<span class="text-slate-300 font-normal">-</span>'}</span>
         </div>
       `;
 
@@ -1858,38 +1858,38 @@
       let actualRow = "";
       if (actual) {
         actualRow = `
-          <div class="flex items-center justify-between gap-1.5 px-2 py-0.5 bg-emerald-50 text-emerald-700 font-semibold">
-            <span class="text-[9px] text-emerald-600 flex-shrink-0">✅ จริง</span>
-            <span class="text-[10px] truncate">${escapeHtml(actual)}</span>
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1 bg-emerald-50 text-emerald-800">
+            <span class="text-xs font-semibold text-emerald-600 flex-shrink-0">✅ จริง</span>
+            <span class="text-[13px] font-bold whitespace-nowrap">${escapeHtml(actual)}</span>
           </div>
         `;
       } else if (status === "กำลังดำเนินการ") {
         actualRow = `
-          <div class="flex items-center justify-center gap-1 px-2 py-0.5 bg-amber-50 text-amber-700 font-semibold text-[10px]">
+          <div class="flex items-center justify-center gap-1 px-2.5 py-1 bg-amber-50 text-amber-700 font-semibold text-xs whitespace-nowrap">
             <span>⏳ กำลังดำเนินการ</span>
           </div>
         `;
       } else if (status === "เกินระยะเวลาตามแผน") {
         actualRow = `
-          <div class="flex items-center justify-center gap-1 px-2 py-0.5 bg-rose-50 text-rose-700 font-semibold text-[10px]">
+          <div class="flex items-center justify-center gap-1 px-2.5 py-1 bg-rose-50 text-rose-700 font-semibold text-xs whitespace-nowrap">
             <span>⚠️ ล่าช้ากว่าแผน</span>
           </div>
         `;
       } else {
         actualRow = `
-          <div class="flex items-center justify-between gap-1.5 px-2 py-0.5 bg-white text-slate-400">
-            <span class="text-[9px] text-slate-300 flex-shrink-0">จริง</span>
-            <span class="text-[10px] text-slate-300">รอเสนอ</span>
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1 bg-white text-slate-400">
+            <span class="text-xs text-slate-400 flex-shrink-0">จริง</span>
+            <span class="text-xs text-slate-400">รอเสนอ</span>
           </div>
         `;
       }
 
       const borderClass = actual
-        ? "border-emerald-300/90"
+        ? "border-emerald-300"
         : (status === "เกินระยะเวลาตามแผน" ? "border-rose-300" : (status === "กำลังดำเนินการ" ? "border-amber-300" : "border-slate-200"));
 
       return `
-        <div class="inline-flex flex-col w-full min-w-[125px] max-w-[155px] rounded-lg border ${borderClass} overflow-hidden bg-white shadow-2xs text-left">
+        <div class="inline-flex flex-col w-full min-w-[155px] max-w-[195px] rounded-lg border ${borderClass} overflow-hidden bg-white shadow-xs text-left">
           ${planRow}
           ${actualRow}
         </div>
