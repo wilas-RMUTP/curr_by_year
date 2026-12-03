@@ -261,6 +261,98 @@
         </div>
 
       </div>
+
+      <!-- 6 & 7. Ongoing Status Dashboard: แผนการพัฒนาหลักสูตร & CISA -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        
+        <!-- Section 6: แผนการพัฒนาหลักสูตร -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+              <h4 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span>🗓️</span> 6. สรุปสถานะแผนการพัฒนาหลักสูตร
+                <span class="text-[10px] text-slate-400 font-normal">(ดำเนินการต่อเนื่อง)</span>
+              </h4>
+              <div class="flex items-center gap-2">
+                <span id="dash-plan-total-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">0 หลักสูตร</span>
+                <button type="button" onclick="switchTab('plan')" class="text-[11px] text-indigo-600 hover:text-indigo-800 font-semibold hover:underline">ดูรายละเอียด →</button>
+              </div>
+            </div>
+
+            <!-- 3 Summary KPI Mini Cards -->
+            <div class="grid grid-cols-3 gap-2 mt-3">
+              <div class="bg-emerald-50/70 border border-emerald-100 rounded-lg p-2.5 text-center">
+                <div class="text-[10px] font-medium text-emerald-700">ผ่าน สภา ม. แล้ว</div>
+                <div id="dash-plan-done" class="text-lg font-bold text-emerald-800 font-mono mt-0.5">0</div>
+              </div>
+              <div class="bg-blue-50/70 border border-blue-100 rounded-lg p-2.5 text-center">
+                <div class="text-[10px] font-medium text-blue-700">กำลังขับเคลื่อน</div>
+                <div id="dash-plan-inprogress" class="text-lg font-bold text-blue-800 font-mono mt-0.5">0</div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 text-center">
+                <div class="text-[10px] font-medium text-slate-600">ตามแผน / รอเริ่ม</div>
+                <div id="dash-plan-waiting" class="text-lg font-bold text-slate-700 font-mono mt-0.5">0</div>
+              </div>
+            </div>
+
+            <!-- 4 Steps Progress Bars -->
+            <div id="dash-plan-steps" class="space-y-2.5 mt-3.5 text-xs">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7: CISA -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+              <h4 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span>🏛️</span> 7. สรุปสถานะการดำเนินการ CISA
+                <span class="text-[10px] text-slate-400 font-normal">(ดำเนินการต่อเนื่อง)</span>
+              </h4>
+              <div class="flex items-center gap-2">
+                <span id="dash-cisa-total-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">0 หลักสูตร</span>
+                <button type="button" onclick="switchTab('cisa')" class="text-[11px] text-indigo-600 hover:text-indigo-800 font-semibold hover:underline">ดูรายละเอียด →</button>
+              </div>
+            </div>
+
+            <!-- 3 Summary KPI Mini Cards for CISA -->
+            <div class="grid grid-cols-3 gap-2 mt-3">
+              <div class="bg-emerald-50/70 border border-emerald-100 rounded-lg p-2.5 text-center">
+                <div class="text-[10px] font-medium text-emerald-700">✅ ผ่านแล้ว</div>
+                <div id="dash-cisa-passed" class="text-lg font-bold text-emerald-800 font-mono mt-0.5">0</div>
+                <div id="dash-cisa-passed-pct" class="text-[10px] text-emerald-600/80">0%</div>
+              </div>
+              <div class="bg-blue-50/70 border border-blue-100 rounded-lg p-2.5 text-center">
+                <div class="text-[10px] font-medium text-blue-700">📤 ส่งเข้า CISA แล้ว</div>
+                <div id="dash-cisa-submitted" class="text-lg font-bold text-blue-800 font-mono mt-0.5">0</div>
+                <div id="dash-cisa-submitted-pct" class="text-[10px] text-blue-600/80">0%</div>
+              </div>
+              <div class="bg-amber-50/70 border border-amber-100 rounded-lg p-2.5 text-center">
+                <div class="text-[10px] font-medium text-amber-700">✏️ ส่งกลับมาแก้ไข</div>
+                <div id="dash-cisa-revision" class="text-lg font-bold text-amber-800 font-mono mt-0.5">0</div>
+                <div id="dash-cisa-revision-pct" class="text-[10px] text-amber-600/80">0%</div>
+              </div>
+            </div>
+
+            <!-- Stacked Bar -->
+            <div class="mt-3">
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex" id="dash-cisa-stacked-bar">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- CISA Faculty Breakdown -->
+            <div class="mt-3">
+              <div class="text-[11px] font-semibold text-slate-600 mb-1.5">จำแนกรายคณะ (ที่มีข้อมูลในระบบ CISA)</div>
+              <div id="dash-cisa-faculties" class="space-y-1.5 text-xs max-h-[160px] overflow-y-auto pr-1">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </section>
 
 
@@ -401,29 +493,29 @@
       </div>
 
       <!-- Legend Bar: Plan vs Actual Comparison Guide -->
-      <div class="bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <span class="font-bold text-slate-700">คำอธิบายการเปรียบเทียบ:</span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-semibold">
-            <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> แถวบน (สีเทา) = แผนที่กำหนดไว้
+      <div class="bg-white px-3.5 py-2 rounded-xl border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="font-semibold text-slate-600">คำอธิบายการเปรียบเทียบ:</span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-medium">
+            <span class="w-2 h-2 rounded-full bg-slate-400"></span> แถวบน (สีเทา) = แผนที่กำหนดไว้
           </span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> แถวล่าง (สีเขียว) = เสนอเข้าที่ประชุมจริง
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> แถวล่าง (สีเขียว) = เสนอเข้าที่ประชุมจริง
           </span>
-          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 border border-amber-200 font-semibold">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 font-medium">
             ⏳ กำลังดำเนินการ
           </span>
-          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 border border-rose-200 font-semibold">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 font-medium">
             ⚠️ ล่าช้ากว่าแผน
           </span>
         </div>
-        <span class="md:hidden text-[11px] text-slate-400">👆 ปัดซ้าย-ขวาเพื่อดูทุกขั้นตอน</span>
+        <span class="md:hidden text-[10px] text-slate-400">👆 ปัดซ้าย-ขวาเพื่อดูทุกขั้นตอน</span>
       </div>
 
       <!-- Full Responsive Table Container -->
       <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden w-full">
         <div class="overflow-x-auto w-full">
-          <table class="w-full text-left text-xs text-slate-700 table-fixed min-w-[1220px]">
+          <table class="w-full text-left text-xs text-slate-700 table-fixed min-w-[1160px]">
             <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
               <tr>
                 <th class="py-2.5 px-2.5 w-[12%] text-xs">คณะ</th>
@@ -431,10 +523,10 @@
                 <th class="py-2.5 px-2.5 w-[11%] text-xs">หลักสูตร</th>
                 <th class="py-2.5 px-2.5 w-[12%] text-xs">สาขาวิชา</th>
                 <th class="py-2.5 px-2 text-center w-[10%] text-xs">ปี</th>
-                <th class="py-2.5 px-1.5 text-center w-[12%] text-sm font-bold text-slate-800">วิพากษ์<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
-                <th class="py-2.5 px-1.5 text-center w-[12%] text-sm font-bold text-slate-800">ขับเคลื่อน<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
-                <th class="py-2.5 px-1.5 text-center w-[12%] text-sm font-bold text-slate-800">สภาวิชาการ<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
-                <th class="py-2.5 px-1.5 text-center w-[12%] text-sm font-bold text-slate-800">สภา ม.<div class="text-xs font-medium text-slate-500">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-1.5 text-center w-[12%] text-xs font-semibold text-slate-700">วิพากษ์<div class="text-[10px] font-normal text-slate-400">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-1.5 text-center w-[12%] text-xs font-semibold text-slate-700">ขับเคลื่อน<div class="text-[10px] font-normal text-slate-400">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-1.5 text-center w-[12%] text-xs font-semibold text-slate-700">สภาวิชาการ<div class="text-[10px] font-normal text-slate-400">(แผน / จริง)</div></th>
+                <th class="py-2.5 px-1.5 text-center w-[12%] text-xs font-semibold text-slate-700">สภา ม.<div class="text-[10px] font-normal text-slate-400">(แผน / จริง)</div></th>
                 <th class="py-2.5 px-1.5 text-center col-manage w-[68px] text-xs">จัดการ</th>
               </tr>
             </thead>
@@ -1485,6 +1577,167 @@
         iscedMap[k] = (iscedMap[k] || 0) + 1;
       });
       renderBreakdownCard("dash-breakdown-isced", iscedMap, dataP2026.length, "text-purple-700 bg-purple-50 border-purple-200");
+
+      // 6. Curriculum Plans Summary Dashboard
+      renderDashboardPlans();
+
+      // 7. CISA Summary Dashboard
+      renderDashboardCisa();
+    }
+
+    function renderDashboardPlans() {
+      const total = dataPlan.length;
+      const badge = document.getElementById("dash-plan-total-badge");
+      if (badge) badge.textContent = `${total} หลักสูตร`;
+
+      let doneCount = 0;
+      let inProgressCount = 0;
+      let waitingCount = 0;
+
+      const stepDefs = [
+        { key: "step1_critic", label: "1. วิพากษ์", color: "bg-sky-500" },
+        { key: "step2_drive", label: "2. ขับเคลื่อน", color: "bg-indigo-500" },
+        { key: "step3_acad_council", label: "3. สภาวิชาการ", color: "bg-violet-500" },
+        { key: "step4_univ_council", label: "4. สภา ม.", color: "bg-emerald-500" }
+      ];
+      const stepStats = stepDefs.map(d => ({ ...d, actual: 0, planned: 0, ongoing: 0, delayed: 0 }));
+
+      dataPlan.forEach(item => {
+        const s1 = parsePlanStep(item.step1_critic);
+        const s2 = parsePlanStep(item.step2_drive);
+        const s3 = parsePlanStep(item.step3_acad_council);
+        const s4 = parsePlanStep(item.step4_univ_council);
+        const parsedArr = [s1, s2, s3, s4];
+
+        if (s4.actual) {
+          doneCount++;
+        } else if (s1.actual || s2.actual || s3.actual || parsedArr.some(s => s.status === "กำลังดำเนินการ")) {
+          inProgressCount++;
+        } else {
+          waitingCount++;
+        }
+
+        parsedArr.forEach((s, idx) => {
+          if (s.actual) stepStats[idx].actual++;
+          else if (s.status === "เกินระยะเวลาตามแผน") stepStats[idx].delayed++;
+          else if (s.status === "กำลังดำเนินการ") stepStats[idx].ongoing++;
+          else if (s.plan) stepStats[idx].planned++;
+        });
+      });
+
+      const elDone = document.getElementById("dash-plan-done");
+      const elInProg = document.getElementById("dash-plan-inprogress");
+      const elWait = document.getElementById("dash-plan-waiting");
+      if (elDone) elDone.textContent = doneCount;
+      if (elInProg) elInProg.textContent = inProgressCount;
+      if (elWait) elWait.textContent = waitingCount;
+
+      const container = document.getElementById("dash-plan-steps");
+      if (!container) return;
+      if (total === 0) {
+        container.innerHTML = `<p class="text-slate-400 text-center py-4 text-xs">ยังไม่มีข้อมูลแผนการพัฒนาหลักสูตร</p>`;
+        return;
+      }
+
+      container.innerHTML = stepStats.map(st => {
+        const pct = total > 0 ? Math.round((st.actual / total) * 100) : 0;
+        let extraBadges = "";
+        if (st.ongoing > 0) extraBadges += `<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px]">⏳ ${st.ongoing}</span>`;
+        if (st.delayed > 0) extraBadges += `<span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10px]">⚠️ ${st.delayed}</span>`;
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-slate-700">${st.label}</span>
+              <div class="flex items-center gap-1.5">
+                ${extraBadges}
+                <span class="text-[11px] text-slate-500">รอเสนอ <strong class="text-slate-700 font-mono">${st.planned}</strong></span>
+                <span class="text-[11px] text-emerald-700 font-semibold">เสนอจริงแล้ว <strong class="font-mono">${st.actual}</strong>/${total} (${pct}%)</span>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${st.color} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDashboardCisa() {
+      const total = dataCisa.length;
+      const badge = document.getElementById("dash-cisa-total-badge");
+      if (badge) badge.textContent = `${total} หลักสูตร`;
+
+      let passed = 0, submitted = 0, revision = 0, other = 0;
+      const facMap = {};
+
+      dataCisa.forEach(item => {
+        const st = (item.cisa_status || "").trim();
+        const fac = item.faculty_name || "ไม่ระบุคณะ";
+        if (!facMap[fac]) facMap[fac] = { total: 0, passed: 0, submitted: 0, revision: 0 };
+        facMap[fac].total++;
+
+        if (st.includes("ผ่านแล้ว")) {
+          passed++;
+          facMap[fac].passed++;
+        } else if (st.includes("แก้ไข")) {
+          revision++;
+          facMap[fac].revision++;
+        } else if (st.includes("ส่งเข้า")) {
+          submitted++;
+          facMap[fac].submitted++;
+        } else {
+          other++;
+          facMap[fac].submitted++;
+        }
+      });
+
+      const pctPassed = total > 0 ? Math.round((passed / total) * 100) : 0;
+      const pctSubmitted = total > 0 ? Math.round(((submitted + other) / total) * 100) : 0;
+      const pctRevision = total > 0 ? Math.round((revision / total) * 100) : 0;
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt("dash-cisa-passed", passed);
+      setTxt("dash-cisa-passed-pct", `${pctPassed}%`);
+      setTxt("dash-cisa-submitted", submitted + other);
+      setTxt("dash-cisa-submitted-pct", `${pctSubmitted}%`);
+      setTxt("dash-cisa-revision", revision);
+      setTxt("dash-cisa-revision-pct", `${pctRevision}%`);
+
+      const bar = document.getElementById("dash-cisa-stacked-bar");
+      if (bar) {
+        if (total === 0) {
+          bar.innerHTML = "";
+        } else {
+          bar.innerHTML = `
+            <div class="h-full bg-emerald-500 transition-all duration-500" style="width: ${(passed / total) * 100}%" title="ผ่านแล้ว: ${passed}"></div>
+            <div class="h-full bg-blue-500 transition-all duration-500" style="width: ${((submitted + other) / total) * 100}%" title="ส่งเข้า CISA แล้ว: ${submitted + other}"></div>
+            <div class="h-full bg-amber-400 transition-all duration-500" style="width: ${(revision / total) * 100}%" title="ส่งกลับมาแก้ไข: ${revision}"></div>
+          `;
+        }
+      }
+
+      const facContainer = document.getElementById("dash-cisa-faculties");
+      if (!facContainer) return;
+      const facs = Object.keys(facMap);
+      if (facs.length === 0) {
+        facContainer.innerHTML = `<p class="text-slate-400 text-center py-3 text-xs">ยังไม่มีข้อมูล CISA</p>`;
+        return;
+      }
+
+      facContainer.innerHTML = facs.map(fac => {
+        const f = facMap[fac];
+        return `
+          <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+            <span class="font-medium text-slate-700 truncate">${escapeHtml(fac)}</span>
+            <div class="flex items-center gap-1 flex-shrink-0 font-mono text-[10px]">
+              ${f.passed > 0 ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold" title="ผ่านแล้ว">✅ ${f.passed}</span>` : ""}
+              ${f.submitted > 0 ? `<span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-semibold" title="ส่งเข้า CISA แล้ว">📤 ${f.submitted}</span>` : ""}
+              ${f.revision > 0 ? `<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 font-semibold" title="ส่งกลับมาแก้ไข">✏️ ${f.revision}</span>` : ""}
+              <span class="px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-700 font-bold">${f.total}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function renderBreakdownCard(containerId, countMap, totalHigherEd, badgeClass) {
@@ -1848,9 +2101,9 @@
 
       // Top Row: Plan (Gray)
       const planRow = `
-        <div class="flex items-center justify-between gap-2 px-2.5 py-1 bg-slate-100 text-slate-700 border-b border-slate-200/90">
-          <span class="text-xs font-semibold text-slate-500 flex-shrink-0">แผน</span>
-          <span class="text-[13px] font-semibold whitespace-nowrap">${plan ? escapeHtml(plan) : '<span class="text-slate-300 font-normal">-</span>'}</span>
+        <div class="flex items-center justify-between gap-1.5 px-2 py-0.5 bg-slate-100 text-slate-700 border-b border-slate-200/80">
+          <span class="text-[10px] font-medium text-slate-500 flex-shrink-0">แผน</span>
+          <span class="text-[11px] font-medium whitespace-nowrap">${plan ? escapeHtml(plan) : '<span class="text-slate-300">-</span>'}</span>
         </div>
       `;
 
@@ -1858,28 +2111,28 @@
       let actualRow = "";
       if (actual) {
         actualRow = `
-          <div class="flex items-center justify-between gap-2 px-2.5 py-1 bg-emerald-50 text-emerald-800">
-            <span class="text-xs font-semibold text-emerald-600 flex-shrink-0">✅ จริง</span>
-            <span class="text-[13px] font-bold whitespace-nowrap">${escapeHtml(actual)}</span>
+          <div class="flex items-center justify-between gap-1.5 px-2 py-0.5 bg-emerald-50 text-emerald-700">
+            <span class="text-[10px] font-semibold text-emerald-600 flex-shrink-0">✅ จริง</span>
+            <span class="text-[11px] font-semibold whitespace-nowrap">${escapeHtml(actual)}</span>
           </div>
         `;
       } else if (status === "กำลังดำเนินการ") {
         actualRow = `
-          <div class="flex items-center justify-center gap-1 px-2.5 py-1 bg-amber-50 text-amber-700 font-semibold text-xs whitespace-nowrap">
+          <div class="flex items-center justify-center gap-1 px-2 py-0.5 bg-amber-50 text-amber-700 font-semibold text-[11px] whitespace-nowrap">
             <span>⏳ กำลังดำเนินการ</span>
           </div>
         `;
       } else if (status === "เกินระยะเวลาตามแผน") {
         actualRow = `
-          <div class="flex items-center justify-center gap-1 px-2.5 py-1 bg-rose-50 text-rose-700 font-semibold text-xs whitespace-nowrap">
+          <div class="flex items-center justify-center gap-1 px-2 py-0.5 bg-rose-50 text-rose-700 font-semibold text-[11px] whitespace-nowrap">
             <span>⚠️ ล่าช้ากว่าแผน</span>
           </div>
         `;
       } else {
         actualRow = `
-          <div class="flex items-center justify-between gap-2 px-2.5 py-1 bg-white text-slate-400">
-            <span class="text-xs text-slate-400 flex-shrink-0">จริง</span>
-            <span class="text-xs text-slate-400">รอเสนอ</span>
+          <div class="flex items-center justify-between gap-1.5 px-2 py-0.5 bg-white text-slate-400">
+            <span class="text-[10px] text-slate-300 flex-shrink-0">จริง</span>
+            <span class="text-[11px] text-slate-300">รอเสนอ</span>
           </div>
         `;
       }
